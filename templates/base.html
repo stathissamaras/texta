@@ -140,6 +140,11 @@
     <!-- Main JS -->
     <script src="{% static 'js/main.js' %}" defer></script>
 
+    {# Cloudflare Turnstile - αόρατος έλεγχος στις φόρμες #}
+    {% if turnstile_site_key %}
+        <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+    {% endif %}
+
     {% include 'partials/_cookies.html' %}
 </body>
 

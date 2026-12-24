@@ -1032,6 +1032,12 @@
 
                             <div class="hp-field" aria-hidden="true">{% render_field form.website %}</div>
 
+                            <div class="cf-turnstile" data-sitekey="{{ turnstile_site_key }}"></div>
+
+                            {% for e in form.non_field_errors %}
+                                <div class="alert alert-danger">{{ e }}</div>
+                            {% endfor %}
+
                             <div class="form-group-wrapper">
                                 <div class="form-group">
                                     {% render_field form.name id="contact-name" %}

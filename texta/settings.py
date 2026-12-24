@@ -14,6 +14,11 @@ SECRET_KEY = os.environ['DJANGO_SECRET_KEY']
 # Η διεύθυνση του admin - μυστική, από το .env (πρέπει να τελειώνει σε /)
 ADMIN_URL = os.environ.get('ADMIN_URL', 'admin/')
 
+# Cloudflare Turnstile - προστασία των φορμών από ρομπότ.
+# Χωρίς μυστικό κλειδί ο έλεγχος παρακάμπτεται (τοπική ανάπτυξη).
+TURNSTILE_SITE_KEY = os.environ.get('TURNSTILE_SITE_KEY', '')
+TURNSTILE_SECRET = os.environ.get('TURNSTILE_SECRET', '')
+
 # Το DEBUG και το ALLOWED_HOSTS ορίζονται στο dev.py / prod.py
 
 INSTALLED_APPS = [

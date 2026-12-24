@@ -1,8 +1,55 @@
+import json
+import logging
+from urllib import error as urlerror, parse as urlparse, request as urlrequest
+
 from django import forms
+from django.conf import settings
 from django.utils.translation import gettext_lazy as _
 
+logger = logging.getLogger(__name__)
 
-class ContactForm(forms.Form):
+TURNSTILE_VERIFY_URL = "https://challenges.cloudflare.com/turnstile/v0/siteverify"
+
+
+class TurnstileMixin:
+    """Επαληθεύει το token του Cloudflare Turnstile στον server.
+
+    Το widget προσθέτει μόνο του στη φόρμα κρυφό πεδίο cf-turnstile-response.
+    Αν δεν υπάρχει μυστικό κλειδί στο .env, ο έλεγχος παρακάμπτεται, ώστε να
+    δουλεύει η τοπική ανάπτυξη χωρίς ρύθμιση.
+    """
+
+    def clean(self):
+        cleaned_data = super().clean()
+        secret = getattr(settings, "TURNSTILE_SECRET", "")
+        if not secret:
+            return cleaned_data
+
+        token = self.data.get("cf-turnstile-response", "")
+        if not self._turnstile_ok(secret, token):
+            raise forms.ValidationError(
+                _("Η επαλήθευση ασφαλείας δεν ολοκληρώθηκε. "
+                    "Ανανεώστε τη σελίδα και δοκιμάστε ξανά.")
+            )
+        return cleaned_data
+
+    @staticmethod
+    def _turnstile_ok(secret, token):
+        """True αν το Cloudflare δεχτεί το token. Τα token είναι μιας χρήσης."""
+        if not token or len(token) > 2048:
+            return False
+
+        payload = urlparse.urlencode({"secret": secret, "response": token}).encode()
+        try:
+            with urlrequest.urlopen(TURNSTILE_VERIFY_URL, payload, timeout=10) as answer:
+                return json.load(answer).get("success") is True
+        except (urlerror.URLError, OSError, ValueError):
+            # Αν το Cloudflare δεν απαντήσει, δεν μπλοκάρουμε τον επισκέπτη
+            logger.exception("Αποτυχία επικοινωνίας με το Cloudflare Turnstile")
+            return True
+
+
+class ContactForm(TurnstileMixin, forms.Form):
     """Η φόρμα επικοινωνίας της αρχικής."""
 
     name = forms.CharField(
@@ -44,7 +91,7 @@ class ContactForm(forms.Form):
         return ""
 
 
-class NewsletterForm(forms.Form):
+class NewsletterForm(TurnstileMixin, forms.Form):
     """Εγγραφή στο newsletter. Μόνο email - ό,τι άλλο ζητήσεις μειώνει τις εγγραφές."""
 
     email = forms.EmailField(

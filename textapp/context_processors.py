@@ -15,4 +15,5 @@ def seo(request):
             (code, translate_url(current, code))
             for code, _name in settings.LANGUAGES
         ],
+        'turnstile_site_key': settings.TURNSTILE_SITE_KEY,
     }
