@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% load i18n static %}
+{% load i18n static sitecontent_tags %}
 
 {% block title %}{% trans "Εγκαταστάσεις" %} | JB Car Textile{% endblock %}
 {% block description %}{% trans "Η JB Car Textile από το 1985 στα υφάσματα αυτοκινήτου. Εγκαταστάσεις 2.000 τ.μ. με σύγχρονο εξοπλισμό παραγωγής." %}{% endblock %}
@@ -42,7 +42,7 @@
                             <div class="row g-5 align-items-center">
                                 <div class="col-lg-6">
                                     <a href="{% url 'textapp:home' %}#contact" class="thumbnail-service-list invers-anime">
-                                        <img src="{% static 'images/equipment/car-textile.webp' %}" alt="{% trans 'Οι εγκαταστάσεις της JB Car Textile' %}">
+                                        <img {% image_attrs "facilities-1" %} alt="{% trans 'Οι εγκαταστάσεις της JB Car Textile' %}">
                                     </a>
                                 </div>
                                 <div class="col-lg-6">
@@ -91,7 +91,7 @@
                                 </div>
                                 <div class="col-lg-6 order-1 order-lg-2 order-md-1 order-sm-1">
                                     <a href="{% url 'textapp:home' %}#contact" class="thumbnail-service-list invers-anime">
-                                        <img src="{% static 'images/equipment/textile-jb-car.webp' %}" alt="{% trans 'Ιδιόκτητες εγκαταστάσεις 2.000 τ.μ.' %}">
+                                        <img {% image_attrs "facilities-2" %} alt="{% trans 'Ιδιόκτητες εγκαταστάσεις 2.000 τ.μ.' %}">
                                     </a>
                                 </div>
                             </div>
@@ -100,7 +100,7 @@
                             <div class="row g-5 align-items-center">
                                 <div class="col-lg-6">
                                     <a href="{% url 'textapp:home' %}#contact" class="thumbnail-service-list invers-anime">
-                                        <img src="{% static 'images/equipment/jb-car-textile.webp' %}" alt="{% trans 'Σύγχρονος εξοπλισμός παραγωγής υφασμάτων' %}">
+                                        <img {% image_attrs "facilities-3" %} alt="{% trans 'Σύγχρονος εξοπλισμός παραγωγής υφασμάτων' %}">
                                     </a>
                                 </div>
                                 <div class="col-lg-6">
@@ -149,7 +149,7 @@
                                 </div>
                                 <div class="col-lg-6 order-1 order-lg-2 order-md-1 order-sm-1">
                                     <a href="{% url 'textapp:home' %}#contact" class="thumbnail-service-list invers-anime">
-                                        <img src="{% static 'images/equipment/equipment-jb.webp' %}" alt="{% trans 'Υφάσματα εσωτερικής επένδυσης αυτοκινήτου' %}">
+                                        <img {% image_attrs "facilities-4" %} alt="{% trans 'Υφάσματα εσωτερικής επένδυσης αυτοκινήτου' %}">
                                     </a>
                                 </div>
                             </div>

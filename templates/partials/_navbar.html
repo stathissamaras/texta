@@ -1,5 +1,5 @@
 <!-- partials/_navbar.html -->
-{% load i18n static %}
+{% load i18n static sitecontent_tags %}
 
         <!-- Top Bar -->
         <div class="header-top-bar with-border-bottom d-lg-none">
@@ -58,28 +58,28 @@
                                                                     <ul class="mega-menu-item">
                                                                         <li>
                                                                             <a href="{% url 'textapp:category' 'pique-headliner' %}" class="thumbnail-demos">
-                                                                                <img loading="lazy" src="{% static 'images/team/011.webp' %}" alt="{% trans 'Καλύμματα Αυτοκινήτου' %}">
+                                                                                <img loading="lazy" {% image_attrs "card-pique" sizes="400px" %} alt="{% trans 'Καλύμματα Αυτοκινήτου' %}">
                                                                             </a>
                                                                             <a href="{% url 'textapp:category' 'pique-headliner' %}">{% trans "Πικέ Ουρανού" %} <span class="tmp-badge-card success">New</span></a>
                                                                         </li>
 
                                                                         <li>
                                                                             <a href="{% url 'textapp:category' 'velvet-headliner' %}" class="thumbnail-demos">
-                                                                                <img loading="lazy" src="{% static 'images/team/veloute_ouranou.webp' %}" alt="{% trans 'Βελουτέ υφάσματα αυτοκινήτου' %}">
+                                                                                <img loading="lazy" {% image_attrs "card-velvet" sizes="400px" %} alt="{% trans 'Βελουτέ υφάσματα αυτοκινήτου' %}">
                                                                             </a>
                                                                             <a href="{% url 'textapp:category' 'velvet-headliner' %}">{% trans "Βελουτέ Ουρανού" %} <span class="tmp-badge-card success">Popular</span></a>
                                                                         </li>
 
                                                                         <li>
                                                                             <a href="{% url 'textapp:category' 'suede-headliner' %}" class="thumbnail-demos">
-                                                                                <img loading="lazy" src="{% static 'images/team/004.webp' %}" alt="{% trans 'Suede υφάσματα αυτοκινήτου' %}">
+                                                                                <img loading="lazy" {% image_attrs "card-suede" sizes="400px" %} alt="{% trans 'Suede υφάσματα αυτοκινήτου' %}">
                                                                             </a>
                                                                             <a href="{% url 'textapp:category' 'suede-headliner' %}">{% trans "Suede Ουρανού" %} <span class="tmp-badge-card success">Coming Soon</span></a>
                                                                         </li>
 
                                                                         <li>
                                                                             <a href="{% url 'textapp:category' 'cotton-towel' %}" class="thumbnail-demos">
-                                                                                <img loading="lazy" src="{% static 'images/team/005.webp' %}" alt="{% trans 'Πετσετέ επένδυση αυτοκινήτου' %}">
+                                                                                <img loading="lazy" {% image_attrs "card-towel" sizes="400px" %} alt="{% trans 'Πετσετέ επένδυση αυτοκινήτου' %}">
                                                                             </a>
                                                                             <a href="{% url 'textapp:category' 'cotton-towel' %}">{% trans "Πετσέτα Cotton" %} <span class="tmp-badge-card success">New</span></a>
                                                                         </li>
@@ -94,28 +94,28 @@
 
                                                                         <li>
                                                                             <a href="{% url 'textapp:category' 'jacquard' %}" class="thumbnail-demos">
-                                                                                <img loading="lazy" src="{% static 'images/team/009.webp' %}" alt="{% trans 'Βελουτέ υφάσματα αυτοκινήτου' %}">
+                                                                                <img loading="lazy" {% image_attrs "menu-fabric-1" %} alt="{% trans 'Βελουτέ υφάσματα αυτοκινήτου' %}">
                                                                             </a>
                                                                             <a href="{% url 'textapp:category' 'jacquard' %}">{% trans "Υφάσματα" %} <span class="tmp-badge-card success">Best offer</span></a>
                                                                         </li>
 
                                                                         <li>
                                                                             <a href="{% url 'textapp:category' 'jacquard' %}" class="thumbnail-demos">
-                                                                                <img loading="lazy" src="{% static 'images/team/010.webp' %}" alt="{% trans 'Auto Textile Ελλάδα' %}">
+                                                                                <img loading="lazy" {% image_attrs "menu-fabric-2" %} alt="{% trans 'Auto Textile Ελλάδα' %}">
                                                                             </a>
                                                                             <a href="{% url 'textapp:category' 'jacquard' %}">{% trans "Υφάσματα" %} <span class="tmp-badge-card success">New</span></a>
                                                                         </li>
 
                                                                         <li>
                                                                             <a href="{% url 'textapp:category' 'jacquard' %}" class="thumbnail-demos">
-                                                                                <img loading="lazy" src="{% static 'images/team/008.webp' %}" alt="{% trans 'Υφάσματα ταπετσαρίας αυτοκινήτου' %}">
+                                                                                <img loading="lazy" {% image_attrs "menu-fabric-3" %} alt="{% trans 'Υφάσματα ταπετσαρίας αυτοκινήτου' %}">
                                                                             </a>
                                                                             <a href="{% url 'textapp:category' 'jacquard' %}">{% trans "Υφάσματα" %} <span class="tmp-badge-card success">New</span></a>
                                                                         </li>
 
                                                                         <li>
                                                                             <a href="{% url 'textapp:category' 'jacquard' %}" class="thumbnail-demos">
-                                                                                <img loading="lazy" src="{% static 'images/team/007.webp' %}" alt="{% trans 'Ζακάρ υφάσματα' %}">
+                                                                                <img loading="lazy" {% image_attrs "menu-fabric-4" %} alt="{% trans 'Ζακάρ υφάσματα' %}">
                                                                             </a>
                                                                             <a href="{% url 'textapp:category' 'jacquard' %}">{% trans "Υφάσματα" %} <span class="tmp-badge-card success">Popular</span></a>
                                                                         </li>
