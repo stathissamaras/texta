@@ -20,6 +20,12 @@ class Category(TranslatedFieldsMixin, models.Model):
     ζακάρ, δερματίνες. Κάθε είδος έχει δική του σελίδα και από κάτω
     κρέμονται οι κωδικοί (Product)."""
 
+    class Badge(models.TextChoices):
+        NEW = "new", "New"
+        POPULAR = "popular", "Popular"
+        SOON = "soon", "Coming Soon"
+        OFFER = "offer", "Best offer"
+
     slug = models.SlugField(_("Slug"), max_length=60, unique=True,
                             help_text=_("Μπαίνει στο URL, π.χ. pike-ouranou"))
 
@@ -57,6 +63,9 @@ class Category(TranslatedFieldsMixin, models.Model):
 
     intro8_el = models.TextField(_("Γενικό κείμενο H (ΕΛ)"), blank=True)
     intro8_en = models.TextField(_("Γενικό κείμενο H (ΕΝ)"), blank=True)
+
+    badge = models.CharField(_("Ετικέτα στο μενού"), max_length=10,
+                                choices=Badge.choices, blank=True)
 
     # --- SEO: αν μείνει κενό, το template πέφτει στο short ---
     meta_description_el = models.CharField(_("Meta description (ΕΛ)"),

@@ -80,12 +80,18 @@ class CategoryForm(forms.ModelForm):
         fields = [
             f"{name}_{lang}"
             for name in ("name", "subtitle", "intro", "intro2", "intro3", "intro4",
-                         "intro5", "intro6", "intro8", "meta_description")
+                        "intro5", "intro6", "intro8", "meta_description")
             for lang in ("el", "en")
-        ]
+        ] + ["badge"]
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
+        # Η δερματίνη δεν υπάρχει στο μενού, άρα δεν έχει ετικέτα
+        if self.instance.slug == "pvc-leatherette":
+            del self.fields["badge"]
+        else:
+            self.fields["badge"].choices = [("", _("Χωρίς ετικέτα")), *Category.Badge.choices]
+
         # Το 4ο χαρακτηριστικό υπάρχει μόνο σε όσες σελίδες το δείχνουν
         if not self.instance.intro6_el:
             del self.fields["intro6_el"], self.fields["intro6_en"]

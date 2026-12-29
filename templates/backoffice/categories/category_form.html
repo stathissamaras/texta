@@ -33,6 +33,11 @@
     <div class="card-header"><h3 class="card-title text-uppercase">{% translate "Κείμενα" %}</h3></div>
     <div class="card-body">
         {% if form.errors %}<div class="alert alert-danger">{% translate "Ελέγξτε τα πεδία με κόκκινο." %}</div>{% endif %}
+        {% if form.badge %}
+        <div class="row mb-3">
+            <div class="col-12 col-sm-6 col-lg-4">{% include "backoffice/form_field.html" with field=form.badge %}</div>
+        </div>
+        {% endif %}
         {% for label, greek, english in form.pairs %}
         <fieldset class="border rounded p-3 mb-3">
             <legend class="float-none w-auto fs-6 fw-semibold px-2 mb-0">{{ label }}</legend>

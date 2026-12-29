@@ -60,28 +60,28 @@
                                                                             <a href="{% url 'textapp:category' 'pique-headliner' %}" class="thumbnail-demos">
                                                                                 <img loading="lazy" {% image_attrs "card-pique" sizes="400px" %} alt="{% trans 'Καλύμματα Αυτοκινήτου' %}">
                                                                             </a>
-                                                                            <a href="{% url 'textapp:category' 'pique-headliner' %}">{% trans "Πικέ Ουρανού" %} <span class="tmp-badge-card success">New</span></a>
+                                                                            <a href="{% url 'textapp:category' 'pique-headliner' %}">{% trans "Πικέ Ουρανού" %} {% category_badge "pique-headliner" " success" %}</a>
                                                                         </li>
 
                                                                         <li>
                                                                             <a href="{% url 'textapp:category' 'velvet-headliner' %}" class="thumbnail-demos">
                                                                                 <img loading="lazy" {% image_attrs "card-velvet" sizes="400px" %} alt="{% trans 'Βελουτέ υφάσματα αυτοκινήτου' %}">
                                                                             </a>
-                                                                            <a href="{% url 'textapp:category' 'velvet-headliner' %}">{% trans "Βελουτέ Ουρανού" %} <span class="tmp-badge-card success">Popular</span></a>
+                                                                            <a href="{% url 'textapp:category' 'velvet-headliner' %}">{% trans "Βελουτέ Ουρανού" %} {% category_badge "velvet-headliner" " success" %}</a>
                                                                         </li>
 
                                                                         <li>
                                                                             <a href="{% url 'textapp:category' 'suede-headliner' %}" class="thumbnail-demos">
                                                                                 <img loading="lazy" {% image_attrs "card-suede" sizes="400px" %} alt="{% trans 'Suede υφάσματα αυτοκινήτου' %}">
                                                                             </a>
-                                                                            <a href="{% url 'textapp:category' 'suede-headliner' %}">{% trans "Suede Ουρανού" %} <span class="tmp-badge-card success">Coming Soon</span></a>
+                                                                            <a href="{% url 'textapp:category' 'suede-headliner' %}">{% trans "Suede Ουρανού" %} {% category_badge "suede-headliner" " success" %}</a>
                                                                         </li>
 
                                                                         <li>
                                                                             <a href="{% url 'textapp:category' 'cotton-towel' %}" class="thumbnail-demos">
                                                                                 <img loading="lazy" {% image_attrs "card-towel" sizes="400px" %} alt="{% trans 'Πετσετέ επένδυση αυτοκινήτου' %}">
                                                                             </a>
-                                                                            <a href="{% url 'textapp:category' 'cotton-towel' %}">{% trans "Πετσέτα Cotton" %} <span class="tmp-badge-card success">New</span></a>
+                                                                            <a href="{% url 'textapp:category' 'cotton-towel' %}">{% trans "Πετσέτα Cotton" %} {% category_badge "cotton-towel" " success" %}</a>
                                                                         </li>
 
                                                                     </ul>
@@ -96,28 +96,28 @@
                                                                             <a href="{% url 'textapp:category' 'jacquard' %}" class="thumbnail-demos">
                                                                                 <img loading="lazy" {% image_attrs "menu-fabric-1" %} alt="{% trans 'Βελουτέ υφάσματα αυτοκινήτου' %}">
                                                                             </a>
-                                                                            <a href="{% url 'textapp:category' 'jacquard' %}">{% trans "Υφάσματα" %} <span class="tmp-badge-card success">Best offer</span></a>
+                                                                            <a href="{% url 'textapp:category' 'jacquard' %}">{% trans "Υφάσματα" %} {% category_badge "jacquard" " success" %}</a>
                                                                         </li>
 
                                                                         <li>
                                                                             <a href="{% url 'textapp:category' 'jacquard' %}" class="thumbnail-demos">
                                                                                 <img loading="lazy" {% image_attrs "menu-fabric-2" %} alt="{% trans 'Auto Textile Ελλάδα' %}">
                                                                             </a>
-                                                                            <a href="{% url 'textapp:category' 'jacquard' %}">{% trans "Υφάσματα" %} <span class="tmp-badge-card success">New</span></a>
+                                                                            <a href="{% url 'textapp:category' 'jacquard' %}">{% trans "Υφάσματα" %} {% category_badge "jacquard" " success" %}</a>
                                                                         </li>
 
                                                                         <li>
                                                                             <a href="{% url 'textapp:category' 'jacquard' %}" class="thumbnail-demos">
                                                                                 <img loading="lazy" {% image_attrs "menu-fabric-3" %} alt="{% trans 'Υφάσματα ταπετσαρίας αυτοκινήτου' %}">
                                                                             </a>
-                                                                            <a href="{% url 'textapp:category' 'jacquard' %}">{% trans "Υφάσματα" %} <span class="tmp-badge-card success">New</span></a>
+                                                                            <a href="{% url 'textapp:category' 'jacquard' %}">{% trans "Υφάσματα" %} {% category_badge "jacquard" " success" %}</a>
                                                                         </li>
 
                                                                         <li>
                                                                             <a href="{% url 'textapp:category' 'jacquard' %}" class="thumbnail-demos">
                                                                                 <img loading="lazy" {% image_attrs "menu-fabric-4" %} alt="{% trans 'Ζακάρ υφάσματα' %}">
                                                                             </a>
-                                                                            <a href="{% url 'textapp:category' 'jacquard' %}">{% trans "Υφάσματα" %} <span class="tmp-badge-card success">Popular</span></a>
+                                                                            <a href="{% url 'textapp:category' 'jacquard' %}">{% trans "Υφάσματα" %} {% category_badge "jacquard" " success" %}</a>
                                                                         </li>
 
                                                                     </ul>
@@ -139,24 +139,24 @@
                                                 <div class="row row--0">
                                                     <div class="col-xl-3 col-lg-3 single-mega-item">
                                                         <ul class="mega-menu-item">
-                                                            <li><a href="{% url 'textapp:category' 'pique-headliner' %}">{% trans "Πικέ Ουρανού" %}<span class="tmp-badge-card">New</span></a></li>
+                                                            <li><a href="{% url 'textapp:category' 'pique-headliner' %}">{% trans "Πικέ Ουρανού" %}{% category_badge "pique-headliner" "" %}</a></li>
                                                         </ul>
                                                     </div>
                                                     <div class="col-xl-3 col-lg-3 single-mega-item">
                                                         <ul class="mega-menu-item">
-                                                            <li><a href="{% url 'textapp:category' 'velvet-headliner' %}">{% trans "Βελουτέ Ουρανού" %}<span class="tmp-badge-card">New</span></a></li>
-                                                        </ul>
-                                                    </div>
-
-                                                    <div class="col-xl-3 col-lg-3 single-mega-item">
-                                                        <ul class="mega-menu-item">
-                                                            <li><a href="{% url 'textapp:category' 'cotton-towel' %}">{% trans "Πετσέτα Cotton" %} <span class="tmp-badge-card">New</span></a></li>
+                                                            <li><a href="{% url 'textapp:category' 'velvet-headliner' %}">{% trans "Βελουτέ Ουρανού" %}{% category_badge "velvet-headliner" "" %}</a></li>
                                                         </ul>
                                                     </div>
 
                                                     <div class="col-xl-3 col-lg-3 single-mega-item">
                                                         <ul class="mega-menu-item">
-                                                            <li><a href="{% url 'textapp:category' 'suede-headliner' %}">{% trans "Suede Ουρανού" %} <span class="tmp-badge-card">New</span></a></li>
+                                                            <li><a href="{% url 'textapp:category' 'cotton-towel' %}">{% trans "Πετσέτα Cotton" %} {% category_badge "cotton-towel" "" %}</a></li>
+                                                        </ul>
+                                                    </div>
+
+                                                    <div class="col-xl-3 col-lg-3 single-mega-item">
+                                                        <ul class="mega-menu-item">
+                                                            <li><a href="{% url 'textapp:category' 'suede-headliner' %}">{% trans "Suede Ουρανού" %} {% category_badge "suede-headliner" "" %}</a></li>
                                                         </ul>
                                                     </div>
 

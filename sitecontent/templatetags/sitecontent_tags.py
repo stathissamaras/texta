@@ -8,6 +8,8 @@ from django.utils.safestring import mark_safe
 from django.utils.text import unescape_string_literal
 from django.utils.translation import get_language
 
+from textapp.models import Category
+
 from ..images import SMALL_WIDTH
 from ..models import SiteImage, SiteText
 from ..slots import SLOTS
@@ -83,6 +85,23 @@ def site_blocktrans(parser, token):
     if not variables and not node.plural and text_key(msgid) in EDITABLE:
         return SiteTextNode(node, msgid)
     return node
+
+
+@register.simple_tag(takes_context=True)
+def category_badge(context, slug, css=""):
+    """Η ετικέτα ενός είδους στο μενού (New, Popular…) - ένα query για όλο το μενού."""
+    request = context.get("request")
+    if request is None:
+        return ""
+    if not hasattr(request, "_category_badges"):
+        request._category_badges = {
+            category.slug: category.get_badge_display()
+            for category in Category.objects.exclude(badge="").only("slug", "badge")
+        }
+    label = request._category_badges.get(slug)
+    if not label:
+        return ""
+    return format_html('<span class="tmp-badge-card{}">{}</span>', css, label)
 
 
 def _site_images(context):

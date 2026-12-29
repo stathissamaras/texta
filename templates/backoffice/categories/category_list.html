@@ -13,7 +13,9 @@
                 {% if category.image_main %}<img src="{{ category.image_main.url }}" alt="{{ category.name }}" class="object-fit-cover" loading="lazy">{% endif %}
             </div>
             <div class="card-body">
-                <div class="fs-5 fw-semibold">{{ category.name }}</div>
+                <div class="fs-5 fw-semibold">{{ category.name }}
+                    {% if category.badge %}<span class="badge bg-success-subtle text-success-emphasis">{{ category.get_badge_display }}</span>{% endif %}
+                </div>
                 <div class="small text-body-secondary">{{ category.total }} {% translate "προϊόντα" %}</div>
             </div>
             <div class="card-footer d-flex gap-2">
