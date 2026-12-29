@@ -1,0 +1,54 @@
+from io import BytesIO
+
+from django.test import SimpleTestCase
+from PIL import Image
+
+from .images import ImageRejected, process_image
+from .slots import _SLOTS, SLOTS
+
+
+def photo(width, height, fmt="JPEG", mode="RGB", **kwargs):
+    buffer = BytesIO()
+    Image.new(mode, (width, height)).save(buffer, fmt, **kwargs)
+    buffer.seek(0)
+    return buffer
+
+
+def opened(data):
+    return Image.open(BytesIO(data))
+
+
+class ProcessImageTests(SimpleTestCase):
+    def test_vertical_photo_fits_wide_slot(self):
+        result = process_image(photo(3024, 4032), 1920, 860)
+        self.assertEqual(opened(result.large).size, (1920, 860))
+        self.assertEqual(opened(result.small).size, (800, 358))
+        self.assertEqual(opened(result.large).format, "WEBP")
+
+    def test_small_photo_is_rejected(self):
+        with self.assertRaises(ImageRejected):
+            process_image(photo(600, 400), 1920, 860)
+
+    def test_not_strict_never_enlarges(self):
+        result = process_image(photo(716, 403), 800, 450, strict=False)
+        self.assertLessEqual(opened(result.large).width, 716)
+        self.assertIsNone(result.small)
+
+    def test_rotated_phone_photo(self):
+        exif = Image.Exif()
+        exif[0x0112] = 6    # το κινητό τραβήχτηκε όρθιο
+        result = process_image(photo(4032, 3024, exif=exif), 1600, 2180)
+        self.assertEqual(opened(result.large).size, (1600, 2180))
+
+    def test_transparent_png(self):
+        result = process_image(photo(900, 900, "PNG", "RGBA"), 608, 608)
+        self.assertEqual(opened(result.large).getpixel((5, 5)), (255, 255, 255))
+
+    def test_not_an_image(self):
+        with self.assertRaises(ImageRejected):
+            process_image(BytesIO(b"no image"), 608, 608)
+
+
+class SlotTests(SimpleTestCase):
+    def test_keys_are_unique(self):
+        self.assertEqual(len(SLOTS), len(_SLOTS))

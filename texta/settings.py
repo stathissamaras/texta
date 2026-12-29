@@ -34,6 +34,7 @@ INSTALLED_APPS = [
     'django.contrib.sitemaps',
     'textapp',
     'configurator',
+    'sitecontent',
 ]
 
 SITE_ID = 16
