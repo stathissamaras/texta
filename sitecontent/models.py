@@ -99,6 +99,27 @@ class SiteImage(ManagedImage):
         self.save()
 
 
+class SiteText(models.Model):
+    """Κείμενο σελίδας που άλλαξε από το backoffice (texts.py).
+    Κενή γλώσσα = δείχνει το αρχικό κείμενο της ιστοσελίδας."""
+
+    key = models.CharField(_("Κλειδί"), max_length=12, unique=True)
+    text_el = models.TextField(_("Κείμενο (ΕΛ)"), blank=True)
+    text_en = models.TextField(_("Κείμενο (ΕΝ)"), blank=True)
+    updated_by = models.ForeignKey(settings.AUTH_USER_MODEL, verbose_name=_("Χρήστης"),
+                                    on_delete=models.SET_NULL, null=True, blank=True,
+                                    editable=False, related_name="+")
+    updated_at = models.DateTimeField(_("Τελευταία αλλαγή"), auto_now=True)
+
+    class Meta:
+        verbose_name = _("Κείμενο σελίδας")
+        verbose_name_plural = _("Κείμενα σελίδων")
+        ordering = ["key"]
+
+    def __str__(self):
+        return self.text_el[:60] or self.key
+
+
 class Swatch(ManagedImage):
     """Ένα δείγμα υφάσματος στο δειγματολόγιο της αρχικής."""
 

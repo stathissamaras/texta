@@ -13,6 +13,12 @@ urlpatterns = [
         path("images/<slug:key>/restore/", views.SiteImageRestoreView.as_view(),
                 name="site_image_restore"),
 
+        # Κείμενα σελίδων
+        path("texts/", views.TextListView.as_view(), name="text_list"),
+        path("texts/<slug:section>/", views.TextSectionView.as_view(), name="text_section"),
+        path("texts/<slug:section>/reset/", views.TextSectionResetView.as_view(),
+                name="text_section_reset"),
+
         # Κατηγορίες
         path("categories/", views.CategoryListView.as_view(), name="category_list"),
         path("categories/<int:pk>/", views.CategoryUpdateView.as_view(), name="category_update"),

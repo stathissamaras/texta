@@ -1,0 +1,62 @@
+{% extends "backoffice/base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Κείμενα σελίδων" %}{% endblock %}
+{% block page_title %}{% translate "Κείμενα σελίδων" %}{% endblock %}
+
+{% block content %}
+<form method="get" class="card mb-4">
+    <div class="card-body">
+        <label class="form-label fw-semibold" for="text-search">{% translate "Ποιο κείμενο θέλετε να αλλάξετε;" %}</label>
+        <div class="input-group input-group-lg">
+            <input type="search" class="form-control" id="text-search" name="q" value="{{ query }}" minlength="2" maxlength="100" placeholder="{% translate 'Γράψτε λίγες λέξεις, όπως τις βλέπετε στην ιστοσελίδα' %}">
+            <button type="submit" class="btn btn-primary"><i class="bi bi-search me-1"></i>{% translate "Αναζήτηση" %}</button>
+        </div>
+    </div>
+</form>
+
+{% if query %}
+<div class="card">
+    <div class="card-header d-flex align-items-center">
+        <h3 class="card-title text-uppercase">{% translate "Αποτελέσματα" %}: {{ results|length }}</h3>
+        <a href="{% url 'backoffice:text_list' %}" class="btn btn-outline-secondary btn-sm ms-auto">{% translate "Όλα τα κείμενα" %}</a>
+    </div>
+    <div class="list-group list-group-flush">
+        {% for result in results %}
+        <a href="{{ result.url }}" class="list-group-item list-group-item-action d-flex align-items-center gap-3 py-3">
+            <div class="flex-grow-1">
+                <div>{{ result.text }}</div>
+                <div class="small text-body-secondary">{{ result.place }}</div>
+            </div>
+            <i class="bi bi-pencil"></i>
+        </a>
+        {% empty %}
+        <div class="alert alert-info text-center m-3">{% translate "Δεν βρέθηκε κείμενο. Δοκιμάστε λιγότερες λέξεις." %}</div>
+        {% endfor %}
+    </div>
+</div>
+{% else %}
+<div class="row g-3">
+    {% for page, items in pages.items %}
+    <div class="col-12 col-xl-6">
+        <div class="card h-100 mb-0">
+            <div class="card-header"><h3 class="card-title text-uppercase">{{ page }}</h3></div>
+            <div class="list-group list-group-flush">
+                {% for item in items %}
+                <a href="{% url 'backoffice:text_section' item.section.key %}" class="list-group-item list-group-item-action d-flex align-items-center gap-3">
+                    <div class="flex-grow-1">
+                        <div class="fw-semibold">{{ item.section.title }}
+                            {% if item.changed %}<span class="badge bg-success-subtle text-success-emphasis">{% translate "Αλλαγές" %}: {{ item.changed }}</span>{% endif %}
+                        </div>
+                        <div class="small text-body-secondary">{{ item.preview|join:" · "|truncatechars:90 }}</div>
+                    </div>
+                    <i class="bi bi-chevron-right"></i>
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+{% endblock %}

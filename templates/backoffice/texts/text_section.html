@@ -1,0 +1,35 @@
+{% extends "backoffice/base.html" %}
+{% load i18n %}
+
+{% block title %}{{ section.title }}{% endblock %}
+{% block page_title %}{{ section.page }} - {{ section.title }}{% endblock %}
+
+{% block content %}
+<a href="{% url 'backoffice:text_list' %}" class="btn btn-outline-secondary mb-3"><i class="bi bi-arrow-left me-1"></i>{% translate "Όλα τα κείμενα" %}</a>
+
+<form method="post" class="card">
+    {% csrf_token %}
+    <div class="card-body">
+        {% if form.errors %}<div class="alert alert-danger">{% translate "Ελέγξτε τα πεδία με κόκκινο." %}</div>{% endif %}
+        {% for label, greek, english in form.pairs %}
+        <fieldset class="border rounded p-3 mb-3">
+            <legend class="float-none w-auto fs-6 fw-semibold px-2 mb-0">{{ label }}</legend>
+            <div class="row g-3">
+                <div class="col-12 col-lg-6">{% include "backoffice/form_field.html" with field=greek %}</div>
+                <div class="col-12 col-lg-6">{% include "backoffice/form_field.html" with field=english %}</div>
+            </div>
+        </fieldset>
+        {% endfor %}
+    </div>
+    <div class="card-footer d-grid d-sm-flex justify-content-sm-end">
+        <button type="submit" class="btn btn-success btn-lg"><i class="bi bi-check-lg me-1"></i>{% translate "Αποθήκευση" %}</button>
+    </div>
+</form>
+
+{% if has_changes %}
+<form method="post" action="{% url 'backoffice:text_section_reset' section.key %}" class="d-flex justify-content-sm-end mt-3">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-outline-secondary"><i class="bi bi-arrow-counterclockwise me-1"></i>{% translate "Επαναφορά αρχικών κειμένων της ενότητας" %}</button>
+</form>
+{% endif %}
+{% endblock %}

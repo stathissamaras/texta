@@ -8,6 +8,7 @@
 <div class="d-flex flex-wrap gap-2 mb-3">
     <a href="{% url 'backoffice:category_list' %}" class="btn btn-outline-secondary"><i class="bi bi-arrow-left me-1"></i>{% translate "Κατηγορίες" %}</a>
     <a href="{{ category.get_absolute_url }}" target="_blank" rel="noopener" class="btn btn-outline-primary"><i class="bi bi-box-arrow-up-right me-1"></i>{% translate "Προβολή σελίδας" %}</a>
+    <a href="{% url 'backoffice:text_section' 'category-'|add:category.slug %}" class="btn btn-outline-primary"><i class="bi bi-card-text me-1"></i>{% translate "Τεχνικά χαρακτηριστικά και λοιπά κείμενα" %}</a>
 </div>
 
 <div class="card mb-4">

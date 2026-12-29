@@ -1,12 +1,74 @@
 from django import template
+from django.template.defaultfilters import linebreaksbr
+from django.templatetags.i18n import do_block_translate, do_translate
 from django.templatetags.static import static
 from django.utils.html import format_html
+from django.utils.text import unescape_string_literal
+from django.utils.translation import get_language
 
 from ..images import SMALL_WIDTH
-from ..models import SiteImage
+from ..models import SiteImage, SiteText
 from ..slots import SLOTS
+from ..texts import EDITABLE, LANGUAGES, text_key
 
 register = template.Library()
+
+
+def _site_texts(context):
+    """Τα κείμενα που έχει αλλάξει ο πελάτης, στη γλώσσα της σελίδας - ένα query ανά σελίδα."""
+    request = context.get("request")
+    if request is None:
+        return {}
+    if not hasattr(request, "_site_texts"):
+        lang = (get_language() or "el")[:2]
+        field = f"text_{lang}" if lang in LANGUAGES else "text_el"
+        request._site_texts = dict(
+            SiteText.objects.exclude(**{field: ""}).values_list("key", field)
+        )
+    return request._site_texts
+
+
+class SiteTextNode(template.Node):
+    """Δείχνει το κείμενο του πελάτη. Αν δεν υπάρχει, το κανονικό {% trans %}."""
+
+    def __init__(self, node, msgid):
+        self.node = node
+        self.msgid = msgid
+
+    def render(self, context):
+        texts = _site_texts(context)
+        if texts:
+            # Στη σελίδα κατηγορίας προηγείται το δικό της κείμενο
+            scope = getattr(context.get("category"), "slug", "")
+            value = texts.get(text_key(self.msgid, scope)) or texts.get(text_key(self.msgid))
+            if value:
+                return linebreaksbr(value, autoescape=True)
+        return self.node.render(context)
+
+
+@register.tag("trans")
+@register.tag("translate")
+def site_trans(parser, token):
+    """Το {% trans %} του Django. Αλλάζει μόνο για όσα κείμενα είναι στο texts.py.
+    Προϋπόθεση: το sitecontent_tags φορτώνεται ΜΕΤΑ το i18n."""
+    node = do_translate(parser, token)
+    bits = token.split_contents()
+    if len(bits) == 2 and bits[1][0] in "\"'":
+        msgid = unescape_string_literal(bits[1])
+        if text_key(msgid) in EDITABLE:
+            return SiteTextNode(node, msgid)
+    return node
+
+
+@register.tag("blocktrans")
+@register.tag("blocktranslate")
+def site_blocktrans(parser, token):
+    node = do_block_translate(parser, token)
+    msgid, variables = node.render_token_list(node.singular)
+    msgid = msgid.replace("%%", "%")
+    if not variables and not node.plural and text_key(msgid) in EDITABLE:
+        return SiteTextNode(node, msgid)
+    return node
 
 
 def _site_images(context):

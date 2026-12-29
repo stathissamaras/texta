@@ -91,7 +91,7 @@
 
                     <li class="nav-header text-uppercase">{% translate "Περιεχόμενο" %}</li>
                     <li class="nav-item"><a href="{% url 'backoffice:site_image_list' %}" class="nav-link{% if menu == 'site_images' %} active{% endif %}"><i class="nav-icon bi bi-images"></i><p>{% translate "Φωτογραφίες σελίδων" %}</p></a></li>
-                    <li class="nav-item"><a class="nav-link disabled opacity-50" aria-disabled="true"><i class="nav-icon bi bi-card-text"></i><p>{% translate "Κείμενα σελίδων" %}</p></a></li>
+                    <li class="nav-item"><a href="{% url 'backoffice:text_list' %}" class="nav-link{% if menu == 'texts' %} active{% endif %}"><i class="nav-icon bi bi-card-text"></i><p>{% translate "Κείμενα σελίδων" %}</p></a></li>
                     <li class="nav-item"><a href="{% url 'backoffice:swatch_list' %}" class="nav-link{% if menu == 'swatches' %} active{% endif %}"><i class="nav-icon bi bi-palette"></i><p>{% translate "Δειγματολόγιο" %}</p></a></li>
 
                     <li class="nav-header text-uppercase">{% translate "Προϊόντα" %}</li>

@@ -1,10 +1,12 @@
 from io import BytesIO
 
+from django.conf import settings
 from django.test import SimpleTestCase
 from PIL import Image
 
 from .images import ImageRejected, process_image
 from .slots import _SLOTS, SLOTS
+from .texts import SECTIONS
 
 
 def photo(width, height, fmt="JPEG", mode="RGB", **kwargs):
@@ -57,6 +59,24 @@ class ProcessImageTests(SimpleTestCase):
     def test_not_an_image(self):
         with self.assertRaises(ImageRejected):
             process_image(BytesIO(b"no image"), 608, 608)
+
+
+class TextTests(SimpleTestCase):
+    def test_every_text_exists_in_the_templates(self):
+        """Αν αλλάξει κείμενο σε template, πρέπει να αλλάξει και στο texts.py."""
+        folder = settings.BASE_DIR / "templates"
+        source = " ".join(
+            " ".join(path.read_text(encoding="utf-8").split())
+            for path in folder.rglob("*.html")
+        )
+        for section in SECTIONS.values():
+            for text in section.texts:
+                with self.subTest(text=text.msgid):
+                    self.assertIn(" ".join(text.msgid.split()), source)
+
+    def test_keys_are_unique(self):
+        keys = [text.key for section in SECTIONS.values() for text in section.texts]
+        self.assertEqual(len(keys), len(set(keys)))
 
 
 class SlotTests(SimpleTestCase):

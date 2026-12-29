@@ -16,6 +16,7 @@ from .swatches import (
     SwatchMoveView,
     SwatchUpdateView,
 )
+from .texts import TextListView, TextSectionResetView, TextSectionView
 from .visitors import (
     MessageDeleteView,
     MessageDetailView,
@@ -51,5 +52,8 @@ __all__ = [
     "SwatchListView",
     "SwatchMoveView",
     "SwatchUpdateView",
+    "TextListView",
+    "TextSectionResetView",
+    "TextSectionView",
     "disabled_page",
 ]

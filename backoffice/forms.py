@@ -1,9 +1,12 @@
 from django import forms
 from django.core.exceptions import ValidationError
 from django.core.validators import MaxLengthValidator
+from django.db import transaction
+from django.utils.text import Truncator
 from django.utils.translation import gettext_lazy as _
 
-from sitecontent.models import Swatch
+from sitecontent.models import SiteText, Swatch
+from sitecontent.texts import LANGUAGES
 from textapp.models import Category, Product
 
 MAX_UPLOAD_MB = 25
@@ -127,6 +130,69 @@ class CategoryForm(forms.ModelForm):
         return [
             str(label) for name, label, *_rest in self.TEXTS
             if f"{name}_el" in self.changed_data and f"{name}_en" not in self.changed_data
+        ]
+
+
+class TextSectionForm(forms.Form):
+    """Τα κείμενα μιας ενότητας του sitecontent/texts.py."""
+
+    LANGUAGE_LABELS = {"el": _("Ελληνικά"), "en": _("Αγγλικά")}
+
+    def __init__(self, *args, section, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.section = section
+        stored = SiteText.objects.in_bulk(
+            [text.key for text in section.texts], field_name="key"
+        )
+        for text in section.texts:
+            for lang in LANGUAGES:
+                value = getattr(stored.get(text.key), f"text_{lang}", "") or text.original(lang)
+                limit = max(text.limit(lang), len(value))
+                long = text.multiline or len(value) > 70
+                widget = forms.Textarea(attrs={"rows": 4}) if long else forms.TextInput()
+                self.fields[f"{text.key}_{lang}"] = forms.CharField(
+                    label=self.LANGUAGE_LABELS[lang],
+                    initial="\r\n".join(value.splitlines()),
+                    max_length=limit,
+                    widget=widget,
+                    help_text=_("Έως %(limit)s χαρακτήρες") % {"limit": limit},
+                )
+
+    def pairs(self):
+        """Για το template: τίτλος, ελληνικό πεδίο, αγγλικό πεδίο."""
+        for text in self.section.texts:
+            yield self._title(text), self[f"{text.key}_el"], self[f"{text.key}_en"]
+
+    @staticmethod
+    def _title(text):
+        return Truncator(text.original("el")).chars(60)
+
+    def _value(self, text, lang):
+        """Μόνο τα κείμενα που είχαν <br> κρατούν αλλαγές γραμμής."""
+        lines = self.cleaned_data[f"{text.key}_{lang}"].splitlines()
+        lines = [" ".join(line.split()) for line in lines if line.strip()]
+        return ("\n" if text.multiline else " ").join(lines)
+
+    def save(self, user):
+        """Αποθηκεύει μόνο όσα διαφέρουν από τα αρχικά κείμενα της ιστοσελίδας."""
+        with transaction.atomic():
+            for text in self.section.texts:
+                values = {}
+                for lang in LANGUAGES:
+                    value = self._value(text, lang)
+                    values[f"text_{lang}"] = "" if value == text.original(lang) else value
+                if any(values.values()):
+                    SiteText.objects.update_or_create(
+                        key=text.key, defaults={**values, "updated_by": user}
+                    )
+                else:
+                    SiteText.objects.filter(key=text.key).delete()
+
+    def untranslated(self):
+        """Κείμενα που άλλαξαν στα ελληνικά αλλά όχι στα αγγλικά."""
+        return [
+            self._title(text) for text in self.section.texts
+            if f"{text.key}_el" in self.changed_data and f"{text.key}_en" not in self.changed_data
         ]
 
 
