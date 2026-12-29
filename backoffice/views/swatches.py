@@ -9,7 +9,7 @@ from django.views.generic import CreateView, DeleteView, ListView, UpdateView, V
 from sitecontent.images import ImageRejected
 from sitecontent.models import Swatch
 
-from ..forms import SwatchForm
+from ..forms import SwatchForm, collection_choices
 from ..mixins import BackofficeAccessMixin
 
 
@@ -40,7 +40,7 @@ class SwatchListView(BackofficeAccessMixin, ListView):
         context["collection"] = self.collection
         context["tabs"] = [
             {"value": value, "label": label, "count": counts.get(value, 0)}
-            for value, label in Swatch.Collection.choices
+            for value, label in collection_choices()
         ]
         return context
 

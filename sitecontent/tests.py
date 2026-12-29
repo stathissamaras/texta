@@ -6,6 +6,7 @@ from PIL import Image
 
 from .images import ImageRejected, process_image
 from .slots import _SLOTS, SLOTS
+from .templatetags.sitecontent_tags import site_text_html
 from .texts import SECTIONS
 
 
@@ -77,6 +78,13 @@ class TextTests(SimpleTestCase):
     def test_keys_are_unique(self):
         keys = [text.key for section in SECTIONS.values() for text in section.texts]
         self.assertEqual(len(keys), len(set(keys)))
+
+
+class ColouredTextTests(SimpleTestCase):
+    def test_stars_become_coloured_words(self):
+        title = SECTIONS["home-slide-1"].texts[1]
+        html = site_text_html("Νέα *υλικά*\n<b>2027</b>", title.msgid)
+        self.assertEqual(html, "Νέα <span>υλικά</span> <br>&lt;b&gt;2027&lt;/b&gt;")
 
 
 class SlotTests(SimpleTestCase):

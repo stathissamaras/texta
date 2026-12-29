@@ -1,7 +1,8 @@
 """Τα κείμενα των σελίδων που αλλάζουν από το backoffice.
 
 Κάθε κείμενο γράφεται εδώ ΑΚΡΙΒΩΣ όπως στο {% trans %} ή {% blocktrans %} του template.
-Ό,τι δεν είναι εδώ (κουμπιά, μενού, φόρμες, slider, νομικά) μένει κλειδωμένο.
+Ό,τι δεν είναι εδώ (κεντρικό μενού, φόρμες, νομικά) μένει κλειδωμένο.
+Το {% with text_scope="…" %} ξεχωρίζει το ίδιο κείμενο όταν υπάρχει σε πολλά σημεία.
 """
 
 import re
@@ -13,10 +14,11 @@ from django.utils.translation import gettext_lazy as _
 
 LANGUAGES = ("el", "en")
 BR_RE = re.compile(r"\s*<br\s*/?>\s*")
+SPAN_RE = re.compile(r"(<span[^>]*>)\s*(.*?)\s*</span>")    # οι χρωματιστές λέξεις
 
 
 def text_key(msgid, scope=""):
-    """Σταθερό κλειδί για τη βάση. Τα κενά δεν μετράνε, το scope είναι το slug κατηγορίας."""
+    """Σταθερό κλειδί για τη βάση. Τα κενά δεν μετράνε, το scope ξεχωρίζει ίδια κείμενα."""
     normalized = " ".join(msgid.split())
     return md5(f"{scope}|{normalized}".encode(), usedforsecurity=False).hexdigest()[:12]
 
@@ -24,7 +26,8 @@ def text_key(msgid, scope=""):
 @dataclass(frozen=True)
 class Text:
     msgid: str
-    scope: str = ""     # κενό = παντού, αλλιώς μόνο στη σελίδα της κατηγορίας
+    scope: str = ""         # κενό = παντού, αλλιώς slug κατηγορίας ή text_scope
+    tight: bool = False     # κουμπιά: μία γραμμή με σταθερό ύψος
 
     @property
     def key(self):
@@ -34,15 +37,23 @@ class Text:
     def multiline(self):
         return "<br" in self.msgid
 
+    @property
+    def coloured(self):
+        return "<span" in self.msgid
+
     def original(self, lang):
-        """Το αρχικό κείμενο της ιστοσελίδας, με αλλαγή γραμμής στη θέση του <br>."""
+        """Το αρχικό κείμενο, με αλλαγή γραμμής αντί για <br> και *λέξη* αντί για <span>."""
         with override(lang):
             value = gettext(self.msgid.replace("%", "%%")).replace("%%", "%")
-        return BR_RE.sub("\n", value).strip()
+        return BR_RE.sub("\n", SPAN_RE.sub(r"*\2*", value)).strip()
 
     def limit(self, lang):
         """Λίγο πάνω από το αρχικό μήκος, ώστε να μη χαλάει η διάταξη."""
-        return max(20, int(len(self.original(lang)) * 1.25) + 5)
+        length = len(self.original(lang))
+        return length + 4 if self.tight else max(20, int(length * 1.25) + 5)
+
+    def lines(self, lang):
+        return self.original(lang).count("\n") + 1
 
 
 @dataclass(frozen=True)
@@ -53,16 +64,38 @@ class Section:
     texts: tuple
 
 
-def _section(key, page, title, *msgids, scope=""):
-    return Section(key, page, title, tuple(Text(msgid, scope) for msgid in msgids))
+def _section(key, page, title, *msgids, scope="", tight=False):
+    return Section(key, page, title, tuple(Text(msgid, scope, tight) for msgid in msgids))
 
 
 HOME = _("Αρχική")
 FACILITIES = _("Εγκαταστάσεις")
-FOOTER = _("Κάτω μέρος ιστοσελίδας")
 CATEGORY = _("Σελίδες ειδών")
+FOOTER = _("Κάτω μέρος ιστοσελίδας")
+MENU = _("Μενού και κουμπιά")
+
+# Ίδιος τίτλος και στις τρεις φωτογραφίες του slider - αλλάζει χωριστά στην καθεμία
+SLIDE_TITLE = "Υφάσματα <span>και</span> <br /> <span>δερματίνες</span> αυτοκινήτων"
 
 _SECTIONS = (
+    _section(
+        "home-slide-1", HOME, _("Slider - 1η φωτογραφία"),
+        "PREMIUM AUTO FABRIC",
+        SLIDE_TITLE,
+        scope="slide-1",
+    ),
+    _section(
+        "home-slide-2", HOME, _("Slider - 2η φωτογραφία"),
+        "STRONG HEADLINER SOLUTIONS",
+        SLIDE_TITLE,
+        scope="slide-2",
+    ),
+    _section(
+        "home-slide-3", HOME, _("Slider - 3η φωτογραφία"),
+        "FLAME LAMINATION PROCESS",
+        SLIDE_TITLE,
+        scope="slide-3",
+    ),
     _section(
         "home-services", HOME, _("Τρεις κάρτες κάτω από το slider"),
         "Υφάσματα Αντοχής",
@@ -77,19 +110,35 @@ _SECTIONS = (
     ),
     _section(
         "home-company", HOME, _("Η Εταιρεία"),
+        "Η Εταιρεία",
         "Παραγωγή Υφασμάτων <br>\n                                Εσωτερικής Επένδυσης.",
         "Η JB Car Textile είναι ένας κορυφαίος προμηθευτής και εξαγωγέας <br> που ειδικεύεται σε υφάσματα ουρανού και καθισμάτων αυτοκινήτων.",
         "Ιδιόκτητες εγκαταστάσεις",
         "+2000 τ.μ",
+        "Αποχρώσεις",
     ),
     _section(
-        "home-fabrics", HOME, _("Υφάσματα και δειγματολόγιο"),
+        "home-cards", HOME, _("Κάρτες ειδών"),
+        "εφαρμογές",
         "Υφάσματα Αυτοκινήτου",
+        "Πικέ", "Βελουτέ", "Suede", "Πετσέτα",
+        "Ουρανού", "Cotton",
+    ),
+    _section(
+        "home-fabrics", HOME, _("Δειγματολόγιο και Suede"),
+        "Δειγματολόγιο",
         "Υφαντά Jacquard",
+        "Automotive Fabrics",
+        "Our Suede Collection",
         "Η χαρακτηριστική suede επιφάνεια με απαλή και ιδιαίτερη αισθητική. <br> Μια ολοκληρωμένη σειρά αποχρώσεων, σχεδιασμένη και αναπτυγμένη από την JB Car Textile.",
     ),
     _section(
+        "home-seasons", HOME, _("Καρτέλες εποχών (Jacquard)"),
+        "Άνοιξη", "Καλοκαίρι", "Φθινόπωρο", "Χειμώνας",
+    ),
+    _section(
         "home-lamination", HOME, _("Lamination"),
+        "ΑΦΡΟΛΕΞΑΡΙΣΜΑ",
         "Διαδικασία πλαστικοποίησης με φλόγα συγκόλλησης.",
         "Κορυφαία Ανθεκτικότητα",
         "Η αντοχή και η ελαστικότητα του υφάσματος βελτιώνονται σημαντικά.",
@@ -100,6 +149,8 @@ _SECTIONS = (
     ),
     _section(
         "home-materials", HOME, _("Premium Edition"),
+        "Συλλογή",
+        'Premium <span class="theme-gradient"> Edition</span>',
         "Ελαστικό ύφασμα εσωτερικής επένδυσης ουρανού από την JB Car Textile.",
         "Το ιδιαίτερο καινοτόμο υλικό που συνδυάζει την άριστη ελαστικότητα του πλεκτού υφάσματος με την κομψή και απαλή αίσθηση του suede",
         "Καινοτόμο πλεκτό ύφασμα εσωτερικής επένδυσης με Βελουτέ υφή",
@@ -114,6 +165,11 @@ _SECTIONS = (
         "Στείλτε μας μήνυμα",
         "Η έμπειρη ομάδα μας αναλαμβάνει να δώσει άμεσες λύσεις και αποτελεσματική υποστήριξη.",
         "Δευτέρα - Παρασκευή 09.00 - 17.00",
+    ),
+    _section(
+        "home-cta", HOME, _("Μεγάλη φράση στο τέλος"),
+        "Βρείτε μαζί μας",
+        "Υφάσματα.", "Υλικά.", "Λύσεις.",
     ),
     _section(
         "facilities", FACILITIES, _("Κείμενα σελίδας"),
@@ -136,12 +192,17 @@ _SECTIONS = (
     ),
     _section(
         "category-common", CATEGORY, _("Κοινά σε όλα τα είδη"),
+        "Η παραγωγή μας",
+        "Χρωματολόγιο",
         "Καλέστε μας τώρα!",
         "Η τεχνογνωσία, η ευελιξία και η συνέπεια που χρειάζεστε!",
         "Δυνατότητα αποστολής δείγματος προς έγκριση. Επικοινωνήστε μαζί μας για προσφορά και χρόνο παράδοσης.",
+        "Βρείτε το κατάλληλο",
+        "ύφασμα.", "χρώμα.", "υλικό.",
     ),
     _section(
         "category-pique-headliner", CATEGORY, _("Πικέ"),
+        "Υφάσματα Οροφής",
         "Σύνθεση", "100% πολυεστερικό νήμα με ανεξίτηλη βαφή.",
         "Αφρολέξ 35kg", "Λαμινάρισμα από 2 mm έως 8 mm.",
         "Πλέξη πικέ", "Διελαστικό πλέγμα, ασπίδα απέναντι στην κόλλα.",
@@ -153,6 +214,7 @@ _SECTIONS = (
     ),
     _section(
         "category-velvet-headliner", CATEGORY, _("Βελουτέ"),
+        "Υφάσματα Οροφής",
         "Σύνθεση", "100% πολυεστερικό νήμα με ανεξίτηλη βαφή.",
         "Αφρολέξ 35kg", "Λαμινάρισμα από 2 mm έως 8 mm.",
         "Επεξεργασία βελουτέ", "Απαλή αίσθηση βελούδου σε πλεκτή βάση.",
@@ -164,6 +226,7 @@ _SECTIONS = (
     ),
     _section(
         "category-suede-headliner", CATEGORY, _("Suede"),
+        "Υφάσματα Οροφής",
         "Σύνθεση", "100% πολυεστερικό νήμα με ανεξίτηλη βαφή.",
         "Αφρολέξ 35kg", "Λαμινάρισμα από 2 mm έως 8 mm.",
         "Επεξεργασία suede", "Suede όψη και υφή στη μία πλευρά.",
@@ -175,6 +238,7 @@ _SECTIONS = (
     ),
     _section(
         "category-cotton-towel", CATEGORY, _("Πετσέτα"),
+        "Υφάσματα Καθισμάτων",
         "Σύνθεση", "100% βαμβακερό νήμα.",
         "Αφρολέξ 35kg", "Λαμινάρισμα από 2 mm έως 8 mm.",
         "Πετσετέ πλέξη", "Απορροφητικότητα και αερισμός.",
@@ -186,6 +250,7 @@ _SECTIONS = (
     ),
     _section(
         "category-jacquard", CATEGORY, _("Jacquard"),
+        "Υφάσματα Καθισμάτων",
         "Σύνθεση", "Πολυεστερικό νήμα.",
         "Ύφανση Jacquard", "Σχέδια απευθείας στη δομή.",
         "Σταθερή δομή", "Χωρίς ελαστικότητα, υψηλή αντοχή.",
@@ -197,6 +262,7 @@ _SECTIONS = (
     ),
     _section(
         "category-pvc-leatherette", CATEGORY, _("Δερματίνη"),
+        "Δερματίνες Καθισμάτων",
         "Σύνθεση", "100% PVC.",
         "Πάχος δερματίνης", "0,9 mm.",
         "Αντοχή στην τριβή", "Για επιφάνειες καθημερινής χρήσης.",
@@ -205,6 +271,23 @@ _SECTIONS = (
         "Αντοχή σε Καθημερινή Χρήση",
         "Η υψηλή αντοχή στην τριβή την κάνει κατάλληλη για επιφάνειες που δέχονται συνεχή καταπόνηση, μέσα και έξω από το αυτοκίνητο.",
         scope="pvc-leatherette",
+    ),
+    _section(
+        "menu-support", MENU, _("Πλαίσιο υποστήριξης στο μενού"),
+        "Τμήμα Υποστήριξης",
+        "Δίπλα σας σε κάθε Βήμα, κάθε Στιγμή",
+    ),
+    _section(
+        "menu-products", MENU, _("Ονόματα ειδών στο μενού"),
+        "Πικέ Ουρανού", "Βελουτέ Ουρανού", "Suede Ουρανού", "Πετσέτα Cotton",
+        tight=True,
+    ),
+    _section(
+        "buttons", MENU, _("Κουμπιά"),
+        "Δείτε το χρωματολόγιο", "Ζητήστε ένα δείγμα", "Επικοινωνήστε μαζί μας",
+        "Αναλυτικά...", "Πλήρες χρωματολόγιο", "Αίτημα προσφοράς",
+        "Δείτε όλα τα υλικά", "Λεπτομέρειες", "Περισσότερα...",
+        tight=True,
     ),
 )
 

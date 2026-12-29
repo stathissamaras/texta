@@ -13,8 +13,10 @@
                         <div class="row">
                             <div class="col-lg-10 col-xl-10">
                                 <div class="inner text-left">
-                                    <h6 class="tag-title">PREMIUM AUTO FABRIC</h6>
+                                    {% with text_scope="slide-1" %}
+                                    <h6 class="tag-title">{% trans "PREMIUM AUTO FABRIC" %}</h6>
                                     <h1 class="title display-one">{% blocktrans %}Υφάσματα <span>και</span> <br /> <span>δερματίνες</span> αυτοκινήτων{% endblocktrans %}</h1>
+                                    {% endwith %}
                                     <p class="mb--30 b1 invisible" aria-hidden="true">{% blocktrans %}Πλεκτό micro-suede με αφρολέξ, σχεδιασμένο για ουρανούς πολυτελών αυτοκινήτων, με απόλυτη ηχομόνωση και αντοχή.{% endblocktrans %}</p>
                                     <div class="read-more-btn">
                                         <a class="tmp-btn btn-large round hover-icon-reverse" href="{% url 'textapp:category' 'suede-headliner' %}">
@@ -36,8 +38,10 @@
                         <div class="row">
                             <div class="col-lg-10 col-xl-10">
                                 <div class="inner text-left">
-                                    <h6 class="tag-title">STRONG HEADLINER SOLUTIONS</h6>
+                                    {% with text_scope="slide-2" %}
+                                    <h6 class="tag-title">{% trans "STRONG HEADLINER SOLUTIONS" %}</h6>
                                     <h1 class="title display-one">{% blocktrans %}Υφάσματα <span>και</span> <br /> <span>δερματίνες</span> αυτοκινήτων{% endblocktrans %}</h1>
+                                    {% endwith %}
                                     <p class="mb--30 b1 invisible" aria-hidden="true">{% blocktrans %}Η αίσθηση και η αντοχή του αυθεντικού δέρματος, ανθεκτική στη θερμική καταπόνηση και στην τριβή, εύκολη στον καθαρισμό.{% endblocktrans %}</p>
                                     <div class="read-more-btn">
                                         <a class="tmp-btn btn-large round hover-icon-reverse" href="{% url 'textapp:home' %}#contact">
@@ -59,8 +63,10 @@
                         <div class="row">
                             <div class="col-lg-10 col-xl-10">
                                 <div class="inner text-left">
-                                    <h6 class="tag-title">FLAME LAMINATION PROCESS</h6>
+                                    {% with text_scope="slide-3" %}
+                                    <h6 class="tag-title">{% trans "FLAME LAMINATION PROCESS" %}</h6>
                                     <h1 class="title display-one">{% blocktrans %}Υφάσματα <span>και</span> <br /> <span>δερματίνες</span> αυτοκινήτων{% endblocktrans %}</h1>
+                                    {% endwith %}
                                     <p class="mb--30 b1 invisible" aria-hidden="true">{% blocktrans %}Υψηλή διελαστικότητα σε πλάτος και μήκος, με την απαλότητα και τις ιδιότητες των υλικών να παραμένουν ακέραιες στο χρόνο.{% endblocktrans %}</p>
                                     <div class="read-more-btn">
                                         <a class="tmp-btn btn-large round hover-icon-reverse" href="{% url 'textapp:home' %}#contact">
@@ -670,11 +676,11 @@
                                 <div class="line-separator line-left"></div>
                                 <span class="subtitle">
                                 <span class="number">05</span>
-                                <span class="subtitle-text">Automotive Fabrics</span>
+                                <span class="subtitle-text">{% trans "Automotive Fabrics" %}</span>
                                 </span>
                                 <div class="line-separator line-right"></div>
                             </div>
-                            <h2 class="title w-700 tmp-title-split">Our Suede Collection</h2>
+                            <h2 class="title w-700 tmp-title-split">{% trans "Our Suede Collection" %}</h2>
                             <p class="description b1 tmp-title-split-p">{% blocktrans %}Η χαρακτηριστική suede επιφάνεια με απαλή και ιδιαίτερη αισθητική. <br> Μια ολοκληρωμένη σειρά αποχρώσεων, σχεδιασμένη και αναπτυγμένη από την JB Car Textile.{% endblocktrans %}</p>
                         </div>
                     </div>

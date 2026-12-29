@@ -6,7 +6,7 @@ from django.utils.text import Truncator
 from django.utils.translation import gettext_lazy as _
 
 from sitecontent.models import SiteText, Swatch
-from sitecontent.texts import LANGUAGES
+from sitecontent.texts import LANGUAGES, SECTIONS
 from textapp.models import Category, Product
 
 MAX_UPLOAD_MB = 25
@@ -148,6 +148,9 @@ class TextSectionForm(forms.Form):
             for lang in LANGUAGES:
                 value = getattr(stored.get(text.key), f"text_{lang}", "") or text.original(lang)
                 limit = max(text.limit(lang), len(value))
+                help_text = _("Έως %(limit)s χαρακτήρες") % {"limit": limit}
+                if text.coloured:
+                    help_text = _("%(help)s. Όποια λέξη βάλετε σε *αστεράκια* φαίνεται με χρώμα.") % {"help": help_text}
                 long = text.multiline or len(value) > 70
                 widget = forms.Textarea(attrs={"rows": 4}) if long else forms.TextInput()
                 self.fields[f"{text.key}_{lang}"] = forms.CharField(
@@ -155,8 +158,21 @@ class TextSectionForm(forms.Form):
                     initial="\r\n".join(value.splitlines()),
                     max_length=limit,
                     widget=widget,
-                    help_text=_("Έως %(limit)s χαρακτήρες") % {"limit": limit},
+                    help_text=help_text,
                 )
+
+    def clean(self):
+        """Όχι περισσότερες γραμμές από όσες είχε το αρχικό κείμενο."""
+        cleaned = super().clean()
+        for text in self.section.texts:
+            if not text.multiline:
+                continue
+            for lang in LANGUAGES:
+                name = f"{text.key}_{lang}"
+                used = [line for line in cleaned.get(name, "").splitlines() if line.strip()]
+                if len(used) > text.lines(lang):
+                    self.add_error(name, _("Έως %(lines)s γραμμές.") % {"lines": text.lines(lang)})
+        return cleaned
 
     def pairs(self):
         """Για το template: τίτλος, ελληνικό πεδίο, αγγλικό πεδίο."""
@@ -165,7 +181,7 @@ class TextSectionForm(forms.Form):
 
     @staticmethod
     def _title(text):
-        return Truncator(text.original("el")).chars(60)
+        return Truncator(text.original("el").replace("*", "")).chars(60)
 
     def _value(self, text, lang):
         """Μόνο τα κείμενα που είχαν <br> κρατούν αλλαγές γραμμής."""
@@ -196,6 +212,19 @@ class TextSectionForm(forms.Form):
         ]
 
 
+def collection_choices():
+    """Οι συλλογές δειγμάτων, με τα ονόματα που έχουν οι καρτέλες εποχών στην ιστοσελίδα."""
+    seasons = dict(zip(("spring", "summer", "autumn", "winter"), SECTIONS["home-seasons"].texts))
+    stored = SiteText.objects.in_bulk([text.key for text in seasons.values()], field_name="key")
+    choices = []
+    for value, label in Swatch.Collection.choices:
+        renamed = stored.get(seasons[value].key) if value in seasons else None
+        if renamed and renamed.text_el:
+            label = f"Jacquard - {renamed.text_el}"
+        choices.append((value, label))
+    return choices
+
+
 class SwatchForm(forms.ModelForm, ImageUploadForm):
     """Στοιχεία δείγματος μαζί με το ανέβασμα της φωτογραφίας του."""
 
@@ -213,6 +242,6 @@ class SwatchForm(forms.ModelForm, ImageUploadForm):
         suede = Swatch.Collection.SUEDE
         is_suede = self.instance.collection == suede
         self.fields["collection"].choices = [
-            (value, label) for value, label in Swatch.Collection.choices
+            (value, label) for value, label in collection_choices()
             if (value == suede) == is_suede
         ]

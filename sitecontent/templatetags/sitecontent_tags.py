@@ -1,17 +1,31 @@
+import re
+
 from django import template
-from django.template.defaultfilters import linebreaksbr
 from django.templatetags.i18n import do_block_translate, do_translate
 from django.templatetags.static import static
-from django.utils.html import format_html
+from django.utils.html import escape, format_html
+from django.utils.safestring import mark_safe
 from django.utils.text import unescape_string_literal
 from django.utils.translation import get_language
 
 from ..images import SMALL_WIDTH
 from ..models import SiteImage, SiteText
 from ..slots import SLOTS
-from ..texts import EDITABLE, LANGUAGES, text_key
+from ..texts import EDITABLE, LANGUAGES, SPAN_RE, text_key
 
 register = template.Library()
+
+STAR_RE = re.compile(r"\*([^*\n]+)\*")
+
+
+def site_text_html(value, msgid):
+    """Το κείμενο του πελάτη σε HTML. Το *λέξη* παίρνει το χρωματιστό <span> του αρχικού."""
+    html = escape(value)
+    span = SPAN_RE.search(msgid)
+    if span:
+        html = STAR_RE.sub(lambda match: f"{span[1]}{match[1]}</span>", html).replace("*", "")
+    # Κενό πριν το <br>: στο κινητό κρύβεται και οι λέξεις θα κολλούσαν
+    return mark_safe(html.replace("\n", " <br>"))
 
 
 def _site_texts(context):
@@ -38,11 +52,11 @@ class SiteTextNode(template.Node):
     def render(self, context):
         texts = _site_texts(context)
         if texts:
-            # Στη σελίδα κατηγορίας προηγείται το δικό της κείμενο
-            scope = getattr(context.get("category"), "slug", "")
+            # Προηγείται το κείμενο της συγκεκριμένης φωτογραφίας slider ή κατηγορίας
+            scope = context.get("text_scope") or getattr(context.get("category"), "slug", "")
             value = texts.get(text_key(self.msgid, scope)) or texts.get(text_key(self.msgid))
             if value:
-                return linebreaksbr(value, autoescape=True)
+                return site_text_html(value, self.msgid)
         return self.node.render(context)
 
 
