@@ -1,0 +1,28 @@
+{% load widget_tweaks %}
+{% for hidden in attrs.form.hidden_fields %}{{ hidden }}{% endfor %}
+{% for error in attrs.form.non_field_errors %}
+    <div class="alert alert-danger">{{ error }}</div>
+{% endfor %}
+{% for field in attrs.form.visible_fields %}
+<div class="mb-3">
+    {% if field.widget_type == "checkbox" %}
+    <div class="form-check">
+    {% render_field field class="form-check-input border-success" %}
+    <label class="form-check-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+    </div>
+    {% else %}
+    <label class="form-label{% if attrs.unlabeled %} visually-hidden{% endif %}" for="{{ field.id_for_label }}">{{ field.label }}</label>
+    {% if field.errors %}
+        {% render_field field class="form-control form-control-lg is-invalid" %}
+    {% else %}
+        {% render_field field class="form-control form-control-lg border-success" %}
+    {% endif %}
+    {% endif %}
+    {% for error in field.errors %}
+    <div class="invalid-feedback d-block">{{ error }}</div>
+    {% endfor %}
+    {% if field.help_text %}
+    <div class="form-text">{{ field.help_text }}</div>
+    {% endif %}
+</div>
+{% endfor %}

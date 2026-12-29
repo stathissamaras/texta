@@ -1,0 +1,25 @@
+{% load allauth %}
+{# Κουμπιά allauth. Χρώμα: cancel = γκρι, outline = δευτερεύον, danger = κόκκινο, αλλιώς κύρια ενέργεια #}
+{% if "cancel" in attrs.tags %}
+    {% setvar btn_class %}btn btn-lg w-100 btn-secondary{% endsetvar %}
+{% elif "outline" in attrs.tags %}
+    {% setvar btn_class %}btn btn-lg w-100 btn-outline-primary{% endsetvar %}
+{% elif "danger" in attrs.tags or "delete" in attrs.tags %}
+    {% setvar btn_class %}btn btn-lg w-100 btn-danger{% endsetvar %}
+{% else %}
+    {% setvar btn_class %}btn btn-lg w-100 btn-primary{% endsetvar %}
+{% endif %}
+
+{% if attrs.href %}
+    {# Κουμπί-σύνδεσμος: συχνά στέκεται μόνο του (εκτός φόρμας), γι' αυτό παίρνει κενό από πάνω #}
+    <a href="{{ attrs.href }}" class="{{ btn_class }} mt-2">{% slot %}{% endslot %}</a>
+{% else %}
+    <button class="{{ btn_class }}"
+        {% if attrs.type %}type="{{ attrs.type }}"{% endif %}
+        {% if attrs.form %}form="{{ attrs.form }}"{% endif %}
+        {% if attrs.id %}id="{{ attrs.id }}"{% endif %}
+        {% if attrs.name %}name="{{ attrs.name }}"{% endif %}
+        {% if attrs.value %}value="{{ attrs.value }}"{% endif %}>
+    {% slot %}{% endslot %}
+    </button>
+{% endif %}

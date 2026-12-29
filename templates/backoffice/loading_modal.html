@@ -1,0 +1,13 @@
+{% load i18n %}
+{# Παράθυρο αναμονής: ανοίγει σε κάθε αποστολή φόρμας POST (static/js/form-loading.js) #}
+<div class="modal fade" id="loading-modal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="loading-modal-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+        <div class="modal-content border-0 shadow-lg rounded-4">
+            <div class="modal-body text-center p-4">
+                <div class="spinner-border text-primary mb-3" aria-hidden="true"></div>
+                <h5 id="loading-modal-title" class="fw-bold text-uppercase mb-1">{% translate "Παρακαλούμε περιμένετε" %}</h5>
+                <p class="small text-body-secondary mb-0">{% translate "Γίνεται επεξεργασία του αιτήματος" %}</p>
+            </div>
+        </div>
+    </div>
+</div>

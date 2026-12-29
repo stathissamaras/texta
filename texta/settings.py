@@ -3,6 +3,7 @@
 from pathlib import Path
 import os
 
+from django.contrib.messages import constants as message_constants
 from dotenv import load_dotenv
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -35,6 +36,10 @@ INSTALLED_APPS = [
     'textapp',
     'configurator',
     'sitecontent',
+    'backoffice',
+    'allauth',
+    'allauth.account',
+    'allauth.mfa',
 ]
 
 SITE_ID = 16
@@ -48,6 +53,10 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    'allauth.account.middleware.AccountMiddleware',
+    # Υποχρεωτικό 2FA και λήξη συνεδρίας για το backoffice και το admin
+    'backoffice.middleware.StaffMFARequiredMiddleware',
+    'backoffice.middleware.NoIndexMiddleware',
 ]
 
 ROOT_URLCONF = 'texta.urls'
@@ -127,3 +136,37 @@ CONTACT_EMAIL = os.environ['CONTACT_EMAIL']
 DEFAULT_FROM_EMAIL = os.environ['DEFAULT_FROM_EMAIL']
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+# Cache κοινή για όλους τους workers του gunicorn - εκεί μετρούν τα όρια προσπαθειών.
+# Μία φορά, τοπικά και στον server: python manage.py createcachetable
+CACHES = {
+    'default': {
+        'BACKEND': 'django.core.cache.backends.db.DatabaseCache',
+        'LOCATION': 'django_cache',
+    }
+}
+
+# --- Σύνδεση στο backoffice (allauth): κωδικός μίας χρήσης στο email + authenticator ---
+
+AUTHENTICATION_BACKENDS = ['allauth.account.auth_backends.AuthenticationBackend']
+
+LOGIN_URL = 'account_login'
+LOGIN_REDIRECT_URL = 'textapp:home'
+ACCOUNT_LOGOUT_REDIRECT_URL = 'textapp:home'
+ACCOUNT_ADAPTER = 'backoffice.adapter.AccountAdapter'
+
+ACCOUNT_LOGIN_METHODS = {'email'}
+ACCOUNT_SIGNUP_FIELDS = ['email*']      # χωρίς συνθηματικό
+ACCOUNT_UNIQUE_EMAIL = True
+ACCOUNT_PREVENT_ENUMERATION = False     # άγνωστο email: μήνυμα στην οθόνη, όχι email
+ACCOUNT_EMAIL_VERIFICATION = 'mandatory'
+ACCOUNT_EMAIL_VERIFICATION_BY_CODE_ENABLED = True
+ACCOUNT_LOGIN_BY_CODE_ENABLED = True
+ACCOUNT_EMAIL_SUBJECT_PREFIX = '[JB Car Textile] '
+
+MFA_SUPPORTED_TYPES = ['totp', 'recovery_codes']
+MFA_TOTP_ISSUER = 'JB Car Textile'      # όνομα στην εφαρμογή authenticator
+MFA_TRUST_ENABLED = False               # 2FA σε κάθε σύνδεση
+
+# Τα μηνύματα λάθους παίρνουν το κόκκινο του Bootstrap
+MESSAGE_TAGS = {message_constants.ERROR: 'danger'}

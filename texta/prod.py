@@ -18,3 +18,6 @@ CSRF_COOKIE_SECURE = True
 SECURE_HSTS_SECONDS = 31536000
 SECURE_HSTS_INCLUDE_SUBDOMAINS = True
 SECURE_HSTS_PRELOAD = True
+
+# allauth: η πραγματική IP του επισκέπτη, για τα όρια προσπαθειών. Τη γράφει το nginx.
+ALLAUTH_TRUSTED_CLIENT_IP_HEADER = 'X-Real-IP'

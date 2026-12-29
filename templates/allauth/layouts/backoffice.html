@@ -1,0 +1,38 @@
+{% load i18n static %}<!doctype html>
+{% get_current_language as LANGUAGE_CODE %}
+<html lang="{{ LANGUAGE_CODE }}" data-bs-theme="light">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title>{% block head_title %}{% endblock head_title %} - JB Car Textile</title>
+    <link rel="icon" href="{% static 'images/favicon/favicon.ico' %}">
+    <link rel="stylesheet" href="{% static 'vendor/adminlte-4.9.1/adminlte.min.css' %}">
+    <link rel="stylesheet" href="{% static 'vendor/bootstrap-icons-1.13.1/bootstrap-icons.min.css' %}">
+    {% block extra_head %}{% endblock extra_head %}
+</head>
+<body class="login-page bg-body-tertiary">
+    <main class="login-box">
+        <div class="text-center mb-4">
+            <img src="{% static 'images/favicon/android-chrome-192x192.png' %}" alt="" width="64" height="64" class="rounded-3 mb-2">
+            <div class="fs-3 fw-bold">JB Car Textile</div>
+        </div>
+        {% for message in messages %}
+        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="{% translate 'Κλείσιμο' %}"></button>
+        </div>
+        {% endfor %}
+        <div class="card border-top border-3 border-primary">
+            <div class="card-body login-card-body p-4">
+            {% block body %}
+                {% block content %}{% endblock content %}
+            {% endblock body %}
+            </div>
+        </div>
+    </main>
+    {% block extra_body %}{% endblock extra_body %}
+    <script src="{% static 'vendor/bootstrap-5.3.8/bootstrap.bundle.min.js' %}"></script>
+    <script src="{% static 'vendor/adminlte-4.9.1/adminlte.min.js' %}"></script>
+</body>
+</html>
