@@ -1,0 +1,21 @@
+{% load i18n %}
+{# Κοινά πεδία για κάθε ανέβασμα φωτογραφίας. Χρειάζεται: form, width, height #}
+<div class="col-12">{% include "backoffice/form_field.html" with field=form.image %}</div>
+<div class="col-12 small text-body-secondary">
+    <i class="bi bi-aspect-ratio me-1"></i>{% translate "Ελάχιστες διαστάσεις" %}: <strong>{{ width }} x {{ height }}</strong>
+</div>
+
+{# Εμφανίζεται μόνο όταν η φωτογραφία κόβεται, με όσες επιλογές έχουν νόημα (image-preview.js) #}
+<div class="col-12 d-none" id="focus-options">
+    <div class="fw-semibold mb-2">{% translate "Ποιο μέρος της φωτογραφίας να φαίνεται;" %}</div>
+    <div class="btn-group w-100" role="group" aria-label="{{ form.focus.label }}">
+        {% for radio in form.focus %}
+        <input type="radio" class="btn-check" name="{{ radio.data.name }}" value="{{ radio.data.value }}" id="{{ radio.id_for_label }}" autocomplete="off"{% if radio.data.selected %} checked{% endif %}>
+        <label class="btn btn-outline-primary" for="{{ radio.id_for_label }}">{{ radio.choice_label }}</label>
+        {% endfor %}
+    </div>
+</div>
+
+<div class="col-12 d-none" id="preview-small">
+    <div class="alert alert-danger mb-0">{% translate "Η φωτογραφία είναι μικρότερη από τις ελάχιστες διαστάσεις. Επιλέξτε μεγαλύτερη." %}</div>
+</div>

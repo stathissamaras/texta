@@ -2,6 +2,8 @@ from django import forms
 from django.core.exceptions import ValidationError
 from django.utils.translation import gettext_lazy as _
 
+from sitecontent.models import Swatch
+
 MAX_UPLOAD_MB = 25
 
 
@@ -35,3 +37,25 @@ class ImageUploadForm(forms.Form):
         initial="center",
         widget=forms.RadioSelect,
     )
+
+
+class SwatchForm(forms.ModelForm, ImageUploadForm):
+    """Στοιχεία δείγματος μαζί με το ανέβασμα της φωτογραφίας του."""
+
+    class Meta:
+        model = Swatch
+        fields = ("code", "collection", "is_active")
+        labels = {"is_active": _("Εμφάνιση στην ιστοσελίδα")}
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        # Σε υπάρχον δείγμα η φωτογραφία αλλάζει μόνο αν επιλεγεί νέα
+        self.fields["image"].required = self.instance.pk is None
+
+        # Suede και Jacquard έχουν άλλες διαστάσεις - δεν ανακατεύονται
+        suede = Swatch.Collection.SUEDE
+        is_suede = self.instance.collection == suede
+        self.fields["collection"].choices = [
+            (value, label) for value, label in Swatch.Collection.choices
+            if (value == suede) == is_suede
+        ]

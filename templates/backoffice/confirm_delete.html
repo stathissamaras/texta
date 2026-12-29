@@ -1,0 +1,23 @@
+{% extends "backoffice/base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Διαγραφή" %}{% endblock %}
+{% block page_title %}{% translate "Διαγραφή" %}{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12 col-lg-6">
+        <form method="post" class="card border-danger">
+            {% csrf_token %}
+            <div class="card-body">
+                <p class="fs-5 mb-2">{% translate "Θα διαγραφεί οριστικά:" %} <strong>{{ object }}</strong></p>
+                <p class="text-body-secondary mb-0">{% translate "Η διαγραφή δεν αναιρείται. Για προσωρινή απόκρυψη, απενεργοποιήστε το από την οθόνη αλλαγής." %}</p>
+            </div>
+            <div class="card-footer d-flex gap-2 justify-content-end">
+                <a href="{{ cancel_url }}" class="btn btn-secondary">{% translate "Άκυρο" %}</a>
+                <button type="submit" class="btn btn-danger"><i class="bi bi-trash me-1"></i>{% translate "Διαγραφή" %}</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

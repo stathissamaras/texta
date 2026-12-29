@@ -139,6 +139,27 @@ class Swatch(ManagedImage):
     def file_prefix(self):
         return f"swatch-{self.collection}"
 
+    def delete(self, *args, **kwargs):
+        """Μαζί με το δείγμα φεύγουν και τα αρχεία του."""
+        with transaction.atomic():
+            _delete_after_commit(self.image, self.image_small)
+            return super().delete(*args, **kwargs)
+
+    def move(self, step):
+        """Μετακίνηση μέσα στη συλλογή: -1 προς την αρχή, 1 προς το τέλος."""
+        with transaction.atomic():
+            swatches = list(
+                Swatch.objects.select_for_update().filter(collection=self.collection)
+            )
+            index = swatches.index(self)
+            target = index + step
+            if not 0 <= target < len(swatches):
+                return
+            swatches[index], swatches[target] = swatches[target], swatches[index]
+            for order, swatch in enumerate(swatches, start=1):
+                swatch.order = order
+            Swatch.objects.bulk_update(swatches, ["order"])
+
     def set_image(self, file, focus="center", user=None, strict=True):
         """Νέα φωτογραφία δείγματος. Η παλιά σβήνεται."""
         processed = process_image(file, *self.size, focus, strict)

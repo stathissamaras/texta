@@ -1,0 +1,19 @@
+{% load i18n %}
+{# Κάρτα προεπισκόπησης. Χρειάζεται: width, height, title, current_url (κενό σε νέα εγγραφή) #}
+<div class="card">
+    <div class="card-header"><h3 class="card-title text-uppercase">
+        <span id="title-current">{% translate "Τρέχουσα φωτογραφία" %}</span>
+        <span id="title-preview" class="d-none">{% translate "Έτσι θα φαίνεται" %}</span>
+    </h3></div>
+    <div class="card-body text-center">
+        {# Το image-preview.js ζωγραφίζει εδώ τη νέα φωτογραφία, κομμένη όπως θα τη δείχνει το site #}
+        <canvas id="preview-canvas" width="{{ width|stringformat:'d' }}" height="{{ height|stringformat:'d' }}" class="img-fluid rounded d-none"></canvas>
+        <div id="preview-current">
+            {% if current_url %}
+            <img src="{{ current_url }}" alt="{{ title }}" class="img-fluid rounded">
+            {% else %}
+            <div class="text-body-secondary py-5"><i class="bi bi-image fs-1 d-block mb-2"></i>{% translate "Δεν έχει επιλεγεί φωτογραφία." %}</div>
+            {% endif %}
+        </div>
+    </div>
+</div>

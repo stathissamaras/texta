@@ -1,0 +1,47 @@
+{% extends "backoffice/base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Δειγματολόγιο" %}{% endblock %}
+{% block page_title %}{% translate "Δειγματολόγιο" %}{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between gap-3 mb-3">
+    <ul class="nav nav-pills">
+        {% for tab in tabs %}
+        <li class="nav-item">
+            <a href="?collection={{ tab.value }}" class="nav-link{% if tab.value == collection %} active{% endif %}">{{ tab.label }} <span class="badge text-bg-light">{{ tab.count }}</span></a>
+        </li>
+        {% endfor %}
+    </ul>
+    <a href="{% url 'backoffice:swatch_create' collection %}" class="btn btn-success"><i class="bi bi-plus-lg me-1"></i>{% translate "Νέο δείγμα" %}</a>
+</div>
+
+<div class="row g-3">
+    {% for swatch in swatches %}
+    <div class="col-6 col-md-4 col-xl-3 col-xxl-2" id="swatch-{{ swatch.pk }}">
+        <div class="card h-100 mb-0">
+            <a href="{% url 'backoffice:swatch_update' swatch.pk %}" class="ratio ratio-16x9 bg-body-tertiary">
+                {% if swatch.image %}<img src="{{ swatch.thumb.url }}" alt="{{ swatch.code }}" class="object-fit-cover{% if not swatch.is_active %} opacity-25{% endif %}" loading="lazy">{% endif %}
+            </a>
+            <div class="card-body p-2 text-center">
+                <div class="fw-semibold">{{ swatch.code }}</div>
+                {% if not swatch.is_active %}<span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="bi bi-eye-slash me-1"></i>{% translate "Κρυφό" %}</span>{% endif %}
+            </div>
+            <div class="card-footer d-flex gap-1 p-2">
+                <form method="post" action="{% url 'backoffice:swatch_move' swatch.pk 'previous' %}" data-no-loading>
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-outline-secondary btn-sm" title="{% translate 'Μετακίνηση αριστερά' %}"{% if forloop.first %} disabled{% endif %}><i class="bi bi-arrow-left"></i></button>
+                </form>
+                <a href="{% url 'backoffice:swatch_update' swatch.pk %}" class="btn btn-primary btn-sm flex-fill">{% translate "Αλλαγή" %}</a>
+                <form method="post" action="{% url 'backoffice:swatch_move' swatch.pk 'next' %}" data-no-loading>
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-outline-secondary btn-sm" title="{% translate 'Μετακίνηση δεξιά' %}"{% if forloop.last %} disabled{% endif %}><i class="bi bi-arrow-right"></i></button>
+                </form>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12"><div class="alert alert-info text-center">{% translate "Δεν υπάρχουν δείγματα σε αυτή τη συλλογή." %}</div></div>
+    {% endfor %}
+</div>
+{% endblock %}
