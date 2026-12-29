@@ -1,6 +1,6 @@
 <!-- home.html -->
 {% extends 'base.html' %}
-{% load i18n static widget_tweaks %}
+{% load i18n static widget_tweaks sitecontent_tags %}
 {% block title %}{% trans "Υφάσματα εσωτερικής επένδυσης αυτοκινήτου" %} | JB Car Textile{% endblock %}
 {% block content %}
 
@@ -8,7 +8,7 @@
             <!-- Start Slider Area  -->
             <div class="slider-activation-2 slider-dot tmp-slick-dot tmp-slick-arrow tmp-slick-arrow-white">
 
-                <div class="slider-area slider-style-2 d-flex variation-2 height-850 bg_image bg_gym-3">
+                <div class="slider-area slider-style-2 d-flex variation-2 height-850 bg_image bg_gym-3" style="background-image: url('{% image_url "home-slider-1" %}')">
                     <div class="container">
                         <div class="row">
                             <div class="col-lg-10 col-xl-10">
@@ -31,7 +31,7 @@
                     </div>
                 </div>
 
-                <div class="slider-area slider-style-2 d-flex variation-2 height-850 bg_image bg_gym-2">
+                <div class="slider-area slider-style-2 d-flex variation-2 height-850 bg_image bg_gym-2" style="background-image: url('{% image_url "home-slider-2" %}')">
                     <div class="container">
                         <div class="row">
                             <div class="col-lg-10 col-xl-10">
@@ -54,7 +54,7 @@
                     </div>
                 </div>
 
-                <div class="slider-area slider-style-2 d-flex variation-2 height-850 bg_image bg_gym-1">
+                <div class="slider-area slider-style-2 d-flex variation-2 height-850 bg_image bg_gym-1" style="background-image: url('{% image_url "home-slider-3" %}')">
                     <div class="container">
                         <div class="row">
                             <div class="col-lg-10 col-xl-10">
@@ -240,7 +240,7 @@
                     <div class="col-lg-6 order-1 order-xl-2 pl--60">
                         <div class="tmp-gallery about-relative-thumb">
                             <div class="thumbnail invers-anime">
-                                <img class="radius-small" src="{% static 'images/about/115.webp' %}" alt="{% trans 'Γραμμή παραγωγής JB Car Textile' %}">
+                                <img class="radius-small" {% image_attrs "home-about" %} alt="{% trans 'Γραμμή παραγωγής JB Car Textile' %}">
                             </div>
                             <div class="absolute-rating-area images-left-right-float image">
                                 <div class="profile-share justify-content-start">
@@ -283,7 +283,7 @@
                         <div class="team-wrapper5 tmponhover">
                             <div class="image-area" style="background:#1b1b1c">
                                 <a class="invers-anime" href="{% url 'textapp:category' 'pique-headliner' %}">
-                                    <img src="{% static 'images/team/011.webp' %}" alt="{% trans 'Πικέ Ουρανού' %}">
+                                    <img {% image_attrs "card-pique" sizes="(min-width: 1200px) 30vw, (min-width: 768px) 50vw, 100vw" %} alt="{% trans 'Πικέ Ουρανού' %}">
                                 </a>
                             </div>
                             <div class="content-area">
@@ -308,7 +308,7 @@
                         <div class="team-wrapper5 tmponhover">
                             <div class="image-area" style="background:#1b1b1c">
                                 <a class="invers-anime" href="{% url 'textapp:category' 'velvet-headliner' %}">
-                                    <img src="{% static 'images/team/veloute_ouranou.webp' %}" alt="{% trans 'Βελουτέ Ουρανού' %}">
+                                    <img {% image_attrs "card-velvet" sizes="(min-width: 1200px) 30vw, (min-width: 768px) 50vw, 100vw" %} alt="{% trans 'Βελουτέ Ουρανού' %}">
                                 </a>
                             </div>
                             <div class="content-area">
@@ -333,7 +333,7 @@
                         <div class="team-wrapper5 tmponhover">
                             <div class="image-area" style="background:#1b1b1c">
                                 <a class="invers-anime" href="{% url 'textapp:category' 'suede-headliner' %}">
-                                    <img src="{% static 'images/team/004.webp' %}" alt="{% trans 'Suede Ουρανού' %}">
+                                    <img {% image_attrs "card-suede" sizes="(min-width: 1200px) 30vw, (min-width: 768px) 50vw, 100vw" %} alt="{% trans 'Suede Ουρανού' %}">
                                 </a>
                             </div>
                             <div class="content-area">
@@ -358,7 +358,7 @@
                         <div class="team-wrapper5 tmponhover">
                             <div class="image-area" style="background:#1b1b1c">
                                 <a class="invers-anime" href="{% url 'textapp:category' 'cotton-towel' %}">
-                                    <img src="{% static 'images/team/005.webp' %}" alt="{% trans 'Πετσέτα Cotton' %}">
+                                    <img {% image_attrs "card-towel" sizes="(min-width: 1200px) 30vw, (min-width: 768px) 50vw, 100vw" %} alt="{% trans 'Πετσέτα Cotton' %}">
                                 </a>
                             </div>
                             <div class="content-area">
@@ -438,285 +438,22 @@
 
                         <div class="tab-content">
 
-                            <!-- TAB 1 - Άνοιξη -->
-                            <div class="tab-pane fade show active" id="pane-anoixi" role="tabpanel" aria-labelledby="tab-anoixi">
+                                                        <!-- Τα δείγματα έρχονται από τη βάση (sitecontent), ένα pane για κάθε tab -->
+                            {% for pane, swatches in jacquard_panes %}
+                            <div class="tab-pane fade{% if forloop.first %} show active{% endif %}" id="pane-{{ pane }}" role="tabpanel" aria-labelledby="tab-{{ pane }}">
                                 <div class="tmp-swatch-gallery row row-cols-2 row-cols-sm-3 row-cols-md-4 row-cols-xl-6 g-2 g-md-3">
 
+                                    {% for swatch in swatches %}
                                     <div class="col"><div class="tmponhover p-1 rounded">
-                                        <a class="tmp-swatch-link invers-anime d-block ratio ratio-16x9 rounded overflow-hidden" href="{% static 'images/fabric/fabric/6-751.png' %}" data-sub-html="Jacquard 6-751">
-                                            <img class="w-100 h-100" src="{% static 'images/fabric/fabric/6-751.png' %}" alt="{% trans 'Ύφασμα Jacquard 6-751' %}" loading="lazy" decoding="async"></a>
-                                        <div class="small text-center mt-1 text-body-secondary">6-751</div>
+                                        <a class="tmp-swatch-link invers-anime d-block ratio ratio-16x9 rounded overflow-hidden" href="{{ swatch.image.url }}" data-sub-html="Jacquard {{ swatch.code }}">
+                                            <img class="w-100 h-100" src="{{ swatch.thumb.url }}" alt="{% trans 'Ύφασμα Jacquard' %} {{ swatch.code }}" loading="lazy" decoding="async"></a>
+                                        <div class="small text-center mt-1 text-body-secondary">{{ swatch.code }}</div>
                                     </div></div>
-
-                                    <div class="col"><div class="tmponhover p-1 rounded">
-                                        <a class="tmp-swatch-link invers-anime d-block ratio ratio-16x9 rounded overflow-hidden" href="{% static 'images/fabric/fabric/016.png' %}" data-sub-html="Jacquard 016">
-                                            <img class="w-100 h-100" src="{% static 'images/fabric/fabric/016.png' %}" alt="{% trans 'Ύφασμα Jacquard 016' %}" loading="lazy" decoding="async"></a>
-                                        <div class="small text-center mt-1 text-body-secondary">016</div>
-                                    </div></div>
-
-                                    <div class="col"><div class="tmponhover p-1 rounded">
-                                        <a class="tmp-swatch-link invers-anime d-block ratio ratio-16x9 rounded overflow-hidden" href="{% static 'images/fabric/fabric/021.png' %}" data-sub-html="Jacquard 021">
-                                            <img class="w-100 h-100" src="{% static 'images/fabric/fabric/021.png' %}" alt="{% trans 'Ύφασμα Jacquard 021' %}" loading="lazy" decoding="async"></a>
-                                        <div class="small text-center mt-1 text-body-secondary">021</div>
-                                    </div></div>
-
-                                    <div class="col"><div class="tmponhover p-1 rounded">
-                                        <a class="tmp-swatch-link invers-anime d-block ratio ratio-16x9 rounded overflow-hidden" href="{% static 'images/fabric/fabric/025.png' %}" data-sub-html="Jacquard 025">
-                                            <img class="w-100 h-100" src="{% static 'images/fabric/fabric/025.png' %}" alt="{% trans 'Ύφασμα Jacquard 025' %}" loading="lazy" decoding="async"></a>
-                                        <div class="small text-center mt-1 text-body-secondary">025</div>
-                                    </div></div>
-
-                                    <div class="col"><div class="tmponhover p-1 rounded">
-                                        <a class="tmp-swatch-link invers-anime d-block ratio ratio-16x9 rounded overflow-hidden" href="{% static 'images/fabric/fabric/D017.png' %}" data-sub-html="Jacquard D017">
-                                            <img class="w-100 h-100" src="{% static 'images/fabric/fabric/D017.png' %}" alt="{% trans 'Ύφασμα Jacquard D017' %}" loading="lazy" decoding="async"></a>
-                                        <div class="small text-center mt-1 text-body-secondary">D017</div>
-                                    </div></div>
-
-                                    <div class="col"><div class="tmponhover p-1 rounded">
-                                        <a class="tmp-swatch-link invers-anime d-block ratio ratio-16x9 rounded overflow-hidden" href="{% static 'images/fabric/fabric/D020.png' %}" data-sub-html="Jacquard D020">
-                                            <img class="w-100 h-100" src="{% static 'images/fabric/fabric/D020.png' %}" alt="{% trans 'Ύφασμα Jacquard D020' %}" loading="lazy" decoding="async"></a>
-                                        <div class="small text-center mt-1 text-body-secondary">D020</div>
-                                    </div></div>
-
-                                    <div class="col"><div class="tmponhover p-1 rounded">
-                                        <a class="tmp-swatch-link invers-anime d-block ratio ratio-16x9 rounded overflow-hidden" href="{% static 'images/fabric/fabric/D026.png' %}" data-sub-html="Jacquard D026">
-                                            <img class="w-100 h-100" src="{% static 'images/fabric/fabric/D026.png' %}" alt="{% trans 'Ύφασμα Jacquard D026' %}" loading="lazy" decoding="async"></a>
-                                        <div class="small text-center mt-1 text-body-secondary">D026</div>
-                                    </div></div>
-
-                                    <div class="col"><div class="tmponhover p-1 rounded">
-                                        <a class="tmp-swatch-link invers-anime d-block ratio ratio-16x9 rounded overflow-hidden" href="{% static 'images/fabric/fabric/K642.png' %}" data-sub-html="Jacquard K642">
-                                            <img class="w-100 h-100" src="{% static 'images/fabric/fabric/K642.png' %}" alt="{% trans 'Ύφασμα Jacquard K642' %}" loading="lazy" decoding="async"></a>
-                                        <div class="small text-center mt-1 text-body-secondary">K642</div>
-                                    </div></div>
-
-                                    <div class="col"><div class="tmponhover p-1 rounded">
-                                        <a class="tmp-swatch-link invers-anime d-block ratio ratio-16x9 rounded overflow-hidden" href="{% static 'images/fabric/fabric/064.png' %}" data-sub-html="Jacquard 064">
-                                            <img class="w-100 h-100" src="{% static 'images/fabric/fabric/064.png' %}" alt="{% trans 'Ύφασμα Jacquard 064' %}" loading="lazy" decoding="async"></a>
-                                        <div class="small text-center mt-1 text-body-secondary">064</div>
-                                    </div></div>
-
-                                    <div class="col"><div class="tmponhover p-1 rounded">
-                                        <a class="tmp-swatch-link invers-anime d-block ratio ratio-16x9 rounded overflow-hidden" href="{% static 'images/fabric/fabric/073.png' %}" data-sub-html="Jacquard 073">
-                                            <img class="w-100 h-100" src="{% static 'images/fabric/fabric/073.png' %}" alt="{% trans 'Ύφασμα Jacquard 073' %}" loading="lazy" decoding="async"></a>
-                                        <div class="small text-center mt-1 text-body-secondary">073</div>
-                                    </div></div>
-
-                                    <div class="col"><div class="tmponhover p-1 rounded">
-                                        <a class="tmp-swatch-link invers-anime d-block ratio ratio-16x9 rounded overflow-hidden" href="{% static 'images/fabric/fabric/076.png' %}" data-sub-html="Jacquard 076">
-                                            <img class="w-100 h-100" src="{% static 'images/fabric/fabric/076.png' %}" alt="{% trans 'Ύφασμα Jacquard 076' %}" loading="lazy" decoding="async"></a>
-                                        <div class="small text-center mt-1 text-body-secondary">076</div>
-                                    </div></div>
-
-                                    <div class="col"><div class="tmponhover p-1 rounded">
-                                        <a class="tmp-swatch-link invers-anime d-block ratio ratio-16x9 rounded overflow-hidden" href="{% static 'images/fabric/fabric/086.png' %}" data-sub-html="Jacquard 086">
-                                            <img class="w-100 h-100" src="{% static 'images/fabric/fabric/086.png' %}" alt="{% trans 'Ύφασμα Jacquard 086' %}" loading="lazy" decoding="async"></a>
-                                        <div class="small text-center mt-1 text-body-secondary">086</div>
-                                    </div></div>
+                                    {% endfor %}
 
                                 </div>
                             </div>
-
-                            <!-- TAB 2 - Καλοκαίρι -->
-                            <div class="tab-pane fade" id="pane-kalokairi" role="tabpanel" aria-labelledby="tab-kalokairi">
-                                <div class="tmp-swatch-gallery row row-cols-2 row-cols-sm-3 row-cols-md-4 row-cols-xl-6 g-2 g-md-3">
-
-                                    <div class="col"><div class="tmponhover p-1 rounded">
-                                        <a class="tmp-swatch-link invers-anime d-block ratio ratio-16x9 rounded overflow-hidden" href="{% static 'images/fabric/fabric/003.png' %}" data-sub-html="Jacquard 003">
-                                            <img class="w-100 h-100" src="{% static 'images/fabric/fabric/003.png' %}" alt="{% trans 'Ύφασμα Jacquard 003' %}" loading="lazy" decoding="async"></a>
-                                        <div class="small text-center mt-1 text-body-secondary">003</div>
-                                    </div></div>
-
-                                    <div class="col"><div class="tmponhover p-1 rounded">
-                                        <a class="tmp-swatch-link invers-anime d-block ratio ratio-16x9 rounded overflow-hidden" href="{% static 'images/fabric/fabric/015.png' %}" data-sub-html="Jacquard 015">
-                                            <img class="w-100 h-100" src="{% static 'images/fabric/fabric/015.png' %}" alt="{% trans 'Ύφασμα Jacquard 015' %}" loading="lazy" decoding="async"></a>
-                                        <div class="small text-center mt-1 text-body-secondary">015</div>
-                                    </div></div>
-
-                                    <div class="col"><div class="tmponhover p-1 rounded">
-                                        <a class="tmp-swatch-link invers-anime d-block ratio ratio-16x9 rounded overflow-hidden" href="{% static 'images/fabric/fabric/018.png' %}" data-sub-html="Jacquard 018">
-                                            <img class="w-100 h-100" src="{% static 'images/fabric/fabric/018.png' %}" alt="{% trans 'Ύφασμα Jacquard 018' %}" loading="lazy" decoding="async"></a>
-                                        <div class="small text-center mt-1 text-body-secondary">018</div>
-                                    </div></div>
-
-                                    <div class="col"><div class="tmponhover p-1 rounded">
-                                        <a class="tmp-swatch-link invers-anime d-block ratio ratio-16x9 rounded overflow-hidden" href="{% static 'images/fabric/fabric/022.png' %}" data-sub-html="Jacquard 022">
-                                            <img class="w-100 h-100" src="{% static 'images/fabric/fabric/022.png' %}" alt="{% trans 'Ύφασμα Jacquard 022' %}" loading="lazy" decoding="async"></a>
-                                        <div class="small text-center mt-1 text-body-secondary">022</div>
-                                    </div></div>
-
-                                    <div class="col"><div class="tmponhover p-1 rounded">
-                                        <a class="tmp-swatch-link invers-anime d-block ratio ratio-16x9 rounded overflow-hidden" href="{% static 'images/fabric/fabric/028.png' %}" data-sub-html="Jacquard 028">
-                                            <img class="w-100 h-100" src="{% static 'images/fabric/fabric/028.png' %}" alt="{% trans 'Ύφασμα Jacquard 028' %}" loading="lazy" decoding="async"></a>
-                                        <div class="small text-center mt-1 text-body-secondary">028</div>
-                                    </div></div>
-
-                                    <div class="col"><div class="tmponhover p-1 rounded">
-                                        <a class="tmp-swatch-link invers-anime d-block ratio ratio-16x9 rounded overflow-hidden" href="{% static 'images/fabric/fabric/030.png' %}" data-sub-html="Jacquard 030">
-                                            <img class="w-100 h-100" src="{% static 'images/fabric/fabric/030.png' %}" alt="{% trans 'Ύφασμα Jacquard 030' %}" loading="lazy" decoding="async"></a>
-                                        <div class="small text-center mt-1 text-body-secondary">030</div>
-                                    </div></div>
-
-                                    <div class="col"><div class="tmponhover p-1 rounded">
-                                        <a class="tmp-swatch-link invers-anime d-block ratio ratio-16x9 rounded overflow-hidden" href="{% static 'images/fabric/fabric/044.png' %}" data-sub-html="Jacquard 044">
-                                            <img class="w-100 h-100" src="{% static 'images/fabric/fabric/044.png' %}" alt="{% trans 'Ύφασμα Jacquard 044' %}" loading="lazy" decoding="async"></a>
-                                        <div class="small text-center mt-1 text-body-secondary">044</div>
-                                    </div></div>
-
-                                    <div class="col"><div class="tmponhover p-1 rounded">
-                                        <a class="tmp-swatch-link invers-anime d-block ratio ratio-16x9 rounded overflow-hidden" href="{% static 'images/fabric/fabric/004.png' %}" data-sub-html="Jacquard 004">
-                                            <img class="w-100 h-100" src="{% static 'images/fabric/fabric/004.png' %}" alt="{% trans 'Ύφασμα Jacquard 004' %}" loading="lazy" decoding="async"></a>
-                                        <div class="small text-center mt-1 text-body-secondary">004</div>
-                                    </div></div>
-
-                                    <div class="col"><div class="tmponhover p-1 rounded">
-                                        <a class="tmp-swatch-link invers-anime d-block ratio ratio-16x9 rounded overflow-hidden" href="{% static 'images/fabric/fabric/008.png' %}" data-sub-html="Jacquard 008">
-                                            <img class="w-100 h-100" src="{% static 'images/fabric/fabric/008.png' %}" alt="{% trans 'Ύφασμα Jacquard 008' %}" loading="lazy" decoding="async"></a>
-                                        <div class="small text-center mt-1 text-body-secondary">008</div>
-                                    </div></div>
-
-                                    <div class="col"><div class="tmponhover p-1 rounded">
-                                        <a class="tmp-swatch-link invers-anime d-block ratio ratio-16x9 rounded overflow-hidden" href="{% static 'images/fabric/fabric/034.png' %}" data-sub-html="Jacquard 034">
-                                            <img class="w-100 h-100" src="{% static 'images/fabric/fabric/034.png' %}" alt="{% trans 'Ύφασμα Jacquard 034' %}" loading="lazy" decoding="async"></a>
-                                        <div class="small text-center mt-1 text-body-secondary">034</div>
-                                    </div></div>
-
-                                    <div class="col"><div class="tmponhover p-1 rounded">
-                                        <a class="tmp-swatch-link invers-anime d-block ratio ratio-16x9 rounded overflow-hidden" href="{% static 'images/fabric/fabric/035.png' %}" data-sub-html="Jacquard 035">
-                                            <img class="w-100 h-100" src="{% static 'images/fabric/fabric/035.png' %}" alt="{% trans 'Ύφασμα Jacquard 035' %}" loading="lazy" decoding="async"></a>
-                                        <div class="small text-center mt-1 text-body-secondary">035</div>
-                                    </div></div>
-
-                                    <div class="col"><div class="tmponhover p-1 rounded">
-                                        <a class="tmp-swatch-link invers-anime d-block ratio ratio-16x9 rounded overflow-hidden" href="{% static 'images/fabric/fabric/051.png' %}" data-sub-html="Jacquard 051">
-                                            <img class="w-100 h-100" src="{% static 'images/fabric/fabric/051.png' %}" alt="{% trans 'Ύφασμα Jacquard 051' %}" loading="lazy" decoding="async"></a>
-                                        <div class="small text-center mt-1 text-body-secondary">051</div>
-                                    </div></div>
-
-                                </div>
-                            </div>
-
-                            <!-- TAB 3 - Φθινόπωρο -->
-                            <div class="tab-pane fade" id="pane-fthinoporo" role="tabpanel" aria-labelledby="tab-fthinoporo">
-                                <div class="tmp-swatch-gallery row row-cols-2 row-cols-sm-3 row-cols-md-4 row-cols-xl-6 g-2 g-md-3">
-
-                                    <div class="col"><div class="tmponhover p-1 rounded">
-                                        <a class="tmp-swatch-link invers-anime d-block ratio ratio-16x9 rounded overflow-hidden" href="{% static 'images/fabric/fabric/002.png' %}" data-sub-html="Jacquard 002">
-                                            <img class="w-100 h-100" src="{% static 'images/fabric/fabric/002.png' %}" alt="{% trans 'Ύφασμα Jacquard 002' %}" loading="lazy" decoding="async"></a>
-                                        <div class="small text-center mt-1 text-body-secondary">002</div>
-                                    </div></div>
-
-                                    <div class="col"><div class="tmponhover p-1 rounded">
-                                        <a class="tmp-swatch-link invers-anime d-block ratio ratio-16x9 rounded overflow-hidden" href="{% static 'images/fabric/fabric/014.png' %}" data-sub-html="Jacquard 014">
-                                            <img class="w-100 h-100" src="{% static 'images/fabric/fabric/014.png' %}" alt="{% trans 'Ύφασμα Jacquard 014' %}" loading="lazy" decoding="async"></a>
-                                        <div class="small text-center mt-1 text-body-secondary">014</div>
-                                    </div></div>
-
-                                    <div class="col"><div class="tmponhover p-1 rounded">
-                                        <a class="tmp-swatch-link invers-anime d-block ratio ratio-16x9 rounded overflow-hidden" href="{% static 'images/fabric/fabric/019.png' %}" data-sub-html="Jacquard 019">
-                                            <img class="w-100 h-100" src="{% static 'images/fabric/fabric/019.png' %}" alt="{% trans 'Ύφασμα Jacquard 019' %}" loading="lazy" decoding="async"></a>
-                                        <div class="small text-center mt-1 text-body-secondary">019</div>
-                                    </div></div>
-
-                                    <div class="col"><div class="tmponhover p-1 rounded">
-                                        <a class="tmp-swatch-link invers-anime d-block ratio ratio-16x9 rounded overflow-hidden" href="{% static 'images/fabric/fabric/023.png' %}" data-sub-html="Jacquard 023">
-                                            <img class="w-100 h-100" src="{% static 'images/fabric/fabric/023.png' %}" alt="{% trans 'Ύφασμα Jacquard 023' %}" loading="lazy" decoding="async"></a>
-                                        <div class="small text-center mt-1 text-body-secondary">023</div>
-                                    </div></div>
-
-                                    <div class="col"><div class="tmponhover p-1 rounded">
-                                        <a class="tmp-swatch-link invers-anime d-block ratio ratio-16x9 rounded overflow-hidden" href="{% static 'images/fabric/fabric/027.png' %}" data-sub-html="Jacquard 027">
-                                            <img class="w-100 h-100" src="{% static 'images/fabric/fabric/027.png' %}" alt="{% trans 'Ύφασμα Jacquard 027' %}" loading="lazy" decoding="async"></a>
-                                        <div class="small text-center mt-1 text-body-secondary">027</div>
-                                    </div></div>
-
-                                    <div class="col"><div class="tmponhover p-1 rounded">
-                                        <a class="tmp-swatch-link invers-anime d-block ratio ratio-16x9 rounded overflow-hidden" href="{% static 'images/fabric/fabric/029.png' %}" data-sub-html="Jacquard 029">
-                                            <img class="w-100 h-100" src="{% static 'images/fabric/fabric/029.png' %}" alt="{% trans 'Ύφασμα Jacquard 029' %}" loading="lazy" decoding="async"></a>
-                                        <div class="small text-center mt-1 text-body-secondary">029</div>
-                                    </div></div>
-
-                                    <div class="col"><div class="tmponhover p-1 rounded">
-                                        <a class="tmp-swatch-link invers-anime d-block ratio ratio-16x9 rounded overflow-hidden" href="{% static 'images/fabric/fabric/041.png' %}" data-sub-html="Jacquard 041">
-                                            <img class="w-100 h-100" src="{% static 'images/fabric/fabric/041.png' %}" alt="{% trans 'Ύφασμα Jacquard 041' %}" loading="lazy" decoding="async"></a>
-                                        <div class="small text-center mt-1 text-body-secondary">041</div>
-                                    </div></div>
-
-                                    <div class="col"><div class="tmponhover p-1 rounded">
-                                        <a class="tmp-swatch-link invers-anime d-block ratio ratio-16x9 rounded overflow-hidden" href="{% static 'images/fabric/fabric/017.png' %}" data-sub-html="Jacquard 017">
-                                            <img class="w-100 h-100" src="{% static 'images/fabric/fabric/017.png' %}" alt="{% trans 'Ύφασμα Jacquard 017' %}" loading="lazy" decoding="async"></a>
-                                        <div class="small text-center mt-1 text-body-secondary">017</div>
-                                    </div></div>
-
-                                    <div class="col"><div class="tmponhover p-1 rounded">
-                                        <a class="tmp-swatch-link invers-anime d-block ratio ratio-16x9 rounded overflow-hidden" href="{% static 'images/fabric/fabric/020.png' %}" data-sub-html="Jacquard 020">
-                                            <img class="w-100 h-100" src="{% static 'images/fabric/fabric/020.png' %}" alt="{% trans 'Ύφασμα Jacquard 020' %}" loading="lazy" decoding="async"></a>
-                                        <div class="small text-center mt-1 text-body-secondary">020</div>
-                                    </div></div>
-
-                                    <div class="col"><div class="tmponhover p-1 rounded">
-                                        <a class="tmp-swatch-link invers-anime d-block ratio ratio-16x9 rounded overflow-hidden" href="{% static 'images/fabric/fabric/040.png' %}" data-sub-html="Jacquard 040">
-                                            <img class="w-100 h-100" src="{% static 'images/fabric/fabric/040.png' %}" alt="{% trans 'Ύφασμα Jacquard 040' %}" loading="lazy" decoding="async"></a>
-                                        <div class="small text-center mt-1 text-body-secondary">040</div>
-                                    </div></div>
-
-                                    <div class="col"><div class="tmponhover p-1 rounded">
-                                        <a class="tmp-swatch-link invers-anime d-block ratio ratio-16x9 rounded overflow-hidden" href="{% static 'images/fabric/fabric/048.png' %}" data-sub-html="Jacquard 048">
-                                            <img class="w-100 h-100" src="{% static 'images/fabric/fabric/048.png' %}" alt="{% trans 'Ύφασμα Jacquard 048' %}" loading="lazy" decoding="async"></a>
-                                        <div class="small text-center mt-1 text-body-secondary">048</div>
-                                    </div></div>
-
-                                    <div class="col"><div class="tmponhover p-1 rounded">
-                                        <a class="tmp-swatch-link invers-anime d-block ratio ratio-16x9 rounded overflow-hidden" href="{% static 'images/fabric/fabric/410-5.png' %}" data-sub-html="Jacquard 410-5">
-                                            <img class="w-100 h-100" src="{% static 'images/fabric/fabric/410-5.png' %}" alt="{% trans 'Ύφασμα Jacquard 410-5' %}" loading="lazy" decoding="async"></a>
-                                        <div class="small text-center mt-1 text-body-secondary">410-5</div>
-                                    </div></div>
-
-                                </div>
-                            </div>
-
-                            <!-- TAB 4 - Χειμώνας -->
-                            <div class="tab-pane fade" id="pane-ximonas" role="tabpanel" aria-labelledby="tab-ximonas">
-                                <div class="tmp-swatch-gallery row row-cols-2 row-cols-sm-3 row-cols-md-4 row-cols-xl-6 g-2 g-md-3">
-
-                                    <div class="col"><div class="tmponhover p-1 rounded">
-                                        <a class="tmp-swatch-link invers-anime d-block ratio ratio-16x9 rounded overflow-hidden" href="{% static 'images/fabric/fabric/039.png' %}" data-sub-html="Jacquard 039">
-                                            <img class="w-100 h-100" src="{% static 'images/fabric/fabric/039.png' %}" alt="{% trans 'Ύφασμα Jacquard 039' %}" loading="lazy" decoding="async"></a>
-                                        <div class="small text-center mt-1 text-body-secondary">039</div>
-                                    </div></div>
-
-                                    <div class="col"><div class="tmponhover p-1 rounded">
-                                        <a class="tmp-swatch-link invers-anime d-block ratio ratio-16x9 rounded overflow-hidden" href="{% static 'images/fabric/fabric/071.png' %}" data-sub-html="Jacquard 071">
-                                            <img class="w-100 h-100" src="{% static 'images/fabric/fabric/071.png' %}" alt="{% trans 'Ύφασμα Jacquard 071' %}" loading="lazy" decoding="async"></a>
-                                        <div class="small text-center mt-1 text-body-secondary">071</div>
-                                    </div></div>
-
-                                    <div class="col"><div class="tmponhover p-1 rounded">
-                                        <a class="tmp-swatch-link invers-anime d-block ratio ratio-16x9 rounded overflow-hidden" href="{% static 'images/fabric/fabric/078.png' %}" data-sub-html="Jacquard 078">
-                                            <img class="w-100 h-100" src="{% static 'images/fabric/fabric/078.png' %}" alt="{% trans 'Ύφασμα Jacquard 078' %}" loading="lazy" decoding="async"></a>
-                                        <div class="small text-center mt-1 text-body-secondary">078</div>
-                                    </div></div>
-
-                                    <div class="col"><div class="tmponhover p-1 rounded">
-                                        <a class="tmp-swatch-link invers-anime d-block ratio ratio-16x9 rounded overflow-hidden" href="{% static 'images/fabric/fabric/087.png' %}" data-sub-html="Jacquard 087">
-                                            <img class="w-100 h-100" src="{% static 'images/fabric/fabric/087.png' %}" alt="{% trans 'Ύφασμα Jacquard 087' %}" loading="lazy" decoding="async"></a>
-                                        <div class="small text-center mt-1 text-body-secondary">087</div>
-                                    </div></div>
-
-                                    <div class="col"><div class="tmponhover p-1 rounded">
-                                        <a class="tmp-swatch-link invers-anime d-block ratio ratio-16x9 rounded overflow-hidden" href="{% static 'images/fabric/fabric/K622.png' %}" data-sub-html="Jacquard K622">
-                                            <img class="w-100 h-100" src="{% static 'images/fabric/fabric/K622.png' %}" alt="{% trans 'Ύφασμα Jacquard K622' %}" loading="lazy" decoding="async"></a>
-                                        <div class="small text-center mt-1 text-body-secondary">K622</div>
-                                    </div></div>
-
-                                    <div class="col"><div class="tmponhover p-1 rounded">
-                                        <a class="tmp-swatch-link invers-anime d-block ratio ratio-16x9 rounded overflow-hidden" href="{% static 'images/fabric/fabric/K627.png' %}" data-sub-html="Jacquard K627">
-                                            <img class="w-100 h-100" src="{% static 'images/fabric/fabric/K627.png' %}" alt="{% trans 'Ύφασμα Jacquard K627' %}" loading="lazy" decoding="async"></a>
-                                        <div class="small text-center mt-1 text-body-secondary">K627</div>
-                                    </div></div>
-
-                                </div>
-                            </div>
+                            {% endfor %}
 
                         </div>
                     </div>
@@ -793,19 +530,19 @@
 
                                         <div class="tab-pane fade advance-tab-content-1 active show" id="layouttab1" role="tabpanel" aria-labelledby="layouttab1-tab">
                                             <div class="thumbnail invers-anime">
-                                                <img src="{% static 'images/about/flame_lamin.webp' %}" alt="{% trans 'Διαδικασία flame lamination υφάσματος' %}">
+                                                <img {% image_attrs "lamination-1" %} alt="{% trans 'Διαδικασία flame lamination υφάσματος' %}">
                                             </div>
                                         </div>
 
                                         <div class="tab-pane fade advance-tab-content-1" id="layouttab2" role="tabpanel" aria-labelledby="layouttab2-tab">
                                             <div class="thumbnail invers-anime">
-                                                <img src="{% static 'images/about/flame_lamina.webp' %}" alt="{% trans 'Λαμινάρισμα υφάσματος με αφρολέξ' %}">
+                                                <img {% image_attrs "lamination-2" %} alt="{% trans 'Λαμινάρισμα υφάσματος με αφρολέξ' %}">
                                             </div>
                                         </div>
 
                                         <div class="tab-pane fade advance-tab-content-1" id="layouttab3" role="tabpanel" aria-labelledby="layouttab3-tab">
                                             <div class="thumbnail invers-anime">
-                                                <img src="{% static 'images/about/flame_laminat.webp' %}" alt="{% trans 'Έλεγχος υφάσματος μετά το λαμινάρισμα' %}">
+                                                <img {% image_attrs "lamination-3" %} alt="{% trans 'Έλεγχος υφάσματος μετά το λαμινάρισμα' %}">
                                             </div>
                                         </div>
 
@@ -855,7 +592,7 @@
                             <div class="inner">
                                 <div class="thumbnail invers-anime">
                                     <a class="image" href="{% url 'textapp:category' 'suede-headliner' %}">
-                                        <img loading="lazy" class="w-100" src="{% static 'images/blog/002.webp' %}" alt="{% trans 'Suede ουρανού' %}">
+                                        <img loading="lazy" class="w-100" {% image_attrs "material-suede" %} alt="{% trans 'Suede ουρανού' %}">
                                     </a>
                                 </div>
                                 <div class="content">
@@ -873,7 +610,7 @@
                             <div class="inner">
                                 <div class="thumbnail invers-anime">
                                     <a class="image" href="{% url 'textapp:category' 'velvet-headliner' %}">
-                                        <img loading="lazy" src="{% static 'images/blog/003.webp' %}" alt="{% trans 'Βελουτέ ουρανού' %}">
+                                        <img loading="lazy" {% image_attrs "material-velvet" %} alt="{% trans 'Βελουτέ ουρανού' %}">
                                     </a>
                                 </div>
                                 <div class="content">
@@ -889,7 +626,7 @@
                             <div class="inner">
                                 <div class="thumbnail invers-anime">
                                     <a class="image" href="{% url 'textapp:category' 'pique-headliner' %}">
-                                        <img loading="lazy" src="{% static 'images/blog/004.webp' %}" alt="{% trans 'Πικέ ουρανού' %}">
+                                        <img loading="lazy" {% image_attrs "material-pique" %} alt="{% trans 'Πικέ ουρανού' %}">
                                     </a>
                                 </div>
                                 <div class="content">
@@ -905,7 +642,7 @@
                             <div class="inner">
                                 <div class="thumbnail invers-anime">
                                     <a class="image" href="{% url 'textapp:category' 'pvc-leatherette' %}">
-                                        <img loading="lazy" src="{% static 'images/blog/005.webp' %}" alt="{% trans 'Δερματίνες καθισμάτων' %}">
+                                        <img loading="lazy" {% image_attrs "material-leatherette" %} alt="{% trans 'Δερματίνες καθισμάτων' %}">
                                     </a>
                                 </div>
                                 <div class="content">
@@ -945,42 +682,14 @@
 
                 <div class="row">
                     <div class="col-lg-12 mt--10">
-                        <div class="tmp-swatch-gallery row row-cols-2 row-cols-md-4 g-2 g-md-3 justify-content-center" style="--color-primary:#d9d9d9;">
+                                                <div class="tmp-swatch-gallery row row-cols-2 row-cols-md-4 g-2 g-md-3 justify-content-center" style="--color-primary:#d9d9d9;">
 
+                            {% for swatch in suede_swatches %}
                             <div class="col"><div class="tmponhover p-1 rounded">
-                                <a class="tmp-swatch-link invers-anime d-block ratio ratio-16x9 rounded overflow-hidden" href="{% static 'images/brand/SK_170.webp' %}" data-sub-html="SK 170">
-                                    <img class="w-100 h-100" src="{% static 'images/brand/SK_170.webp' %}" alt="SK 170" loading="lazy" decoding="async"></a>
+                                <a class="tmp-swatch-link invers-anime d-block ratio ratio-16x9 rounded overflow-hidden" href="{{ swatch.image.url }}" data-sub-html="{{ swatch.code }}">
+                                    <img class="w-100 h-100" src="{{ swatch.thumb.url }}" alt="{{ swatch.code }}" loading="lazy" decoding="async"></a>
                             </div></div>
-
-                            <div class="col"><div class="tmponhover p-1 rounded">
-                                <a class="tmp-swatch-link invers-anime d-block ratio ratio-16x9 rounded overflow-hidden" href="{% static 'images/brand/SK_167.webp' %}" data-sub-html="SK 167">
-                                    <img class="w-100 h-100" src="{% static 'images/brand/SK_167.webp' %}" alt="SK 167" loading="lazy" decoding="async"></a>
-                            </div></div>
-
-                            <div class="col"><div class="tmponhover p-1 rounded">
-                                <a class="tmp-swatch-link invers-anime d-block ratio ratio-16x9 rounded overflow-hidden" href="{% static 'images/brand/SK_169.webp' %}" data-sub-html="SK 169">
-                                    <img class="w-100 h-100" src="{% static 'images/brand/SK_169.webp' %}" alt="SK 169" loading="lazy" decoding="async"></a>
-                            </div></div>
-
-                            <div class="col"><div class="tmponhover p-1 rounded">
-                                <a class="tmp-swatch-link invers-anime d-block ratio ratio-16x9 rounded overflow-hidden" href="{% static 'images/brand/SK_172.webp' %}" data-sub-html="SK 172">
-                                    <img class="w-100 h-100" src="{% static 'images/brand/SK_172.webp' %}" alt="SK 172" loading="lazy" decoding="async"></a>
-                            </div></div>
-
-                            <div class="col"><div class="tmponhover p-1 rounded">
-                                <a class="tmp-swatch-link invers-anime d-block ratio ratio-16x9 rounded overflow-hidden" href="{% static 'images/brand/SK_173.webp' %}" data-sub-html="SK 173">
-                                    <img class="w-100 h-100" src="{% static 'images/brand/SK_173.webp' %}" alt="SK 173" loading="lazy" decoding="async"></a>
-                            </div></div>
-
-                            <div class="col"><div class="tmponhover p-1 rounded">
-                                <a class="tmp-swatch-link invers-anime d-block ratio ratio-16x9 rounded overflow-hidden" href="{% static 'images/brand/SK_168.webp' %}" data-sub-html="SK 168">
-                                    <img class="w-100 h-100" src="{% static 'images/brand/SK_168.webp' %}" alt="SK 168" loading="lazy" decoding="async"></a>
-                            </div></div>
-
-                            <div class="col"><div class="tmponhover p-1 rounded">
-                                <a class="tmp-swatch-link invers-anime d-block ratio ratio-16x9 rounded overflow-hidden" href="{% static 'images/brand/SK_171.webp' %}" data-sub-html="SK 171">
-                                    <img class="w-100 h-100" src="{% static 'images/brand/SK_171.webp' %}" alt="SK 171" loading="lazy" decoding="async"></a>
-                            </div></div>
+                            {% endfor %}
 
                         </div>
                     </div>
@@ -1012,7 +721,7 @@
 
                     <div class="col-lg-5 mt_md--30 mt_sm--30">
                         <div class="appoiment-left-area-thumbnail invers-anime">
-                            <img src="{% static 'images/appoinment/005.webp' %}" alt="{% trans 'Auto textile Thessaloniki' %}">
+                            <img {% image_attrs "home-contact" %} alt="{% trans 'Auto textile Thessaloniki' %}">
                         </div>
                     </div>
                     <div class="col-lg-7">
@@ -1075,7 +784,7 @@
         <!-- appoinment area end -->
 
         <!-- cta modern style -->
-        <div class="cta-main-wrapper bg-cta-modern bg_image jarallax large-height" data-speed=".8" data-black-overlay="8">
+        <div class="cta-main-wrapper bg-cta-modern bg_image jarallax large-height" data-speed=".8" data-black-overlay="8" style="background-image: url('{% image_url "home-cta" %}')">
             <div class="container">
                 <div class="row">
                     <div class="col-lg-12">

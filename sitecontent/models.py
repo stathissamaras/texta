@@ -39,6 +39,11 @@ class ManagedImage(models.Model):
     class Meta:
         abstract = True
 
+    @property
+    def thumb(self):
+        """Η μικρή έκδοση, ή η μεγάλη όταν δεν υπάρχει μικρή."""
+        return self.image_small or self.image
+
     def _store(self, processed):
         self.image.save("large.webp", ContentFile(processed.large), save=False)
         if processed.small:

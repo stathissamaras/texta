@@ -1,4 +1,5 @@
 import logging
+from collections import defaultdict
 
 from django.conf import settings
 from django.contrib import messages
@@ -15,6 +16,8 @@ from django.views.decorators.http import require_POST
 from django.views.generic import DetailView, TemplateView
 from django.views.generic.edit import FormView
 
+from sitecontent.models import Swatch
+
 from .emails import read_token, send_newsletter_confirmation, send_newsletter_notice
 from .forms import ContactForm, NewsletterForm
 from .models import Category, ContactMessage, ItemView, Subscriber
@@ -28,6 +31,25 @@ class HomeView(FormView):
 
     template_name = "home.html"
     form_class = ContactForm
+
+    # Το id κάθε tab στο home.html και η συλλογή που δείχνει
+    jacquard_tabs = (
+        ("anoixi", Swatch.Collection.SPRING),
+        ("kalokairi", Swatch.Collection.SUMMER),
+        ("fthinoporo", Swatch.Collection.AUTUMN),
+        ("ximonas", Swatch.Collection.WINTER),
+    )
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        swatches = defaultdict(list)
+        for swatch in Swatch.objects.filter(is_active=True).exclude(image=""):
+            swatches[swatch.collection].append(swatch)
+        context["jacquard_panes"] = [
+            (pane, swatches[collection]) for pane, collection in self.jacquard_tabs
+        ]
+        context["suede_swatches"] = swatches[Swatch.Collection.SUEDE]
+        return context
 
     def get_success_url(self):
         return reverse("textapp:home") + "#contact"

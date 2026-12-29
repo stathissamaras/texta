@@ -903,8 +903,8 @@ msgid "Χειμώνας"
 msgstr "Winter"
 
 #: .\templates\home.html:447
-msgid "Ύφασμα Jacquard 6-751"
-msgstr "Jacquard fabric 6-751"
+msgid "Ύφασμα Jacquard"
+msgstr "Jacquard fabric"
 
 #: .\templates\home.html:453
 msgid "Ύφασμα Jacquard 016"
