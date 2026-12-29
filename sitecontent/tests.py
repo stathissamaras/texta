@@ -44,6 +44,16 @@ class ProcessImageTests(SimpleTestCase):
         result = process_image(photo(900, 900, "PNG", "RGBA"), 608, 608)
         self.assertEqual(opened(result.large).getpixel((5, 5)), (255, 255, 255))
 
+    def test_focus_keeps_the_chosen_side(self):
+        img = Image.new("RGB", (3000, 1000), "red")
+        img.paste("blue", (1500, 0, 3000, 1000))
+        for focus, channel in (("left", 0), ("right", 2)):
+            buffer = BytesIO()
+            img.save(buffer, "PNG")
+            buffer.seek(0)
+            pixel = opened(process_image(buffer, 900, 900, focus).large).getpixel((450, 450))
+            self.assertGreater(pixel[channel], 200)
+
     def test_not_an_image(self):
         with self.assertRaises(ImageRejected):
             process_image(BytesIO(b"no image"), 608, 608)

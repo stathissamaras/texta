@@ -9,8 +9,14 @@ from PIL import Image, ImageCms, ImageOps
 SMALL_WIDTH = 800       # πλάτος της έκδοσης για κινητά
 QUALITY = 85
 
-# Ποιο μέρος κρατάμε όταν περισσεύει ύψος: 0 = πάνω, 0.5 = κέντρο, 1 = κάτω
-FOCUS = {"top": 0.0, "center": 0.5, "bottom": 1.0}
+# Ποιο μέρος της φωτογραφίας κρατάμε στην περικοπή: (οριζόντια, κάθετα), από 0 έως 1
+FOCUS = {
+    "center": (0.5, 0.5),
+    "top": (0.5, 0.0),
+    "bottom": (0.5, 1.0),
+    "left": (0.0, 0.5),
+    "right": (1.0, 0.5),
+}
 
 
 class ImageRejected(ValueError):
@@ -71,7 +77,7 @@ def process_image(file, width, height, focus="center", strict=True):
     scale = min(1, img.width / width, img.height / height)
     size = (max(1, round(width * scale)), max(1, round(height * scale)))
     large = ImageOps.fit(img, size, Image.Resampling.LANCZOS,
-                        centering=(0.5, FOCUS[focus]))
+                        centering=FOCUS[focus])
 
     small = None
     if large.width > SMALL_WIDTH:

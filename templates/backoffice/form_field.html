@@ -1,0 +1,19 @@
+{% load widget_tweaks %}
+{# Πεδίο φόρμας backoffice: label πάνω, Bootstrap ανά είδος, λάθη και βοήθεια #}
+{% if field %}
+{% if field|widget_type == "checkboxinput" %}
+<div class="form-check">
+    {% render_field field class="form-check-input border-success" %}
+    <label class="form-check-label" for="{{ field.id_for_label }}">{{ field.label|capfirst }}</label>
+</div>
+{% else %}
+<label class="form-label small" for="{{ field.id_for_label }}">{{ field.label|capfirst }}{% if field.field.required %} *{% endif %}</label>
+{% if field|widget_type == "select" %}
+    {% if field.errors %}{% render_field field class="form-select is-invalid" %}{% else %}{% render_field field class="form-select border-success" %}{% endif %}
+{% else %}
+    {% if field.errors %}{% render_field field class="form-control is-invalid" %}{% else %}{% render_field field class="form-control border-success" %}{% endif %}
+{% endif %}
+{% endif %}
+{% for error in field.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
+{% if field.help_text %}<div class="form-text">{{ field.help_text }}</div>{% endif %}
+{% endif %}

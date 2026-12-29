@@ -142,6 +142,10 @@
                             <div class="copyright-right text-center text-lg-end">
                                 <p class="copyright-text">{% trans "All Rights Reserved © OktoWeb" %}
                                     <span>{% now "Y" %}</span>
+                                    {# Σύνδεση στο backoffice: για μη συνδεδεμένους ή για όποιον έχει πρόσβαση #}
+                                    {% if not user.is_authenticated or perms.backoffice.access_backoffice %}
+                                    <a href="{% url 'backoffice:dashboard' %}" class="ms-2" title="Backoffice" aria-label="Backoffice" rel="nofollow"><i class="feather-user"></i></a>
+                                    {% endif %}
                                 </p>
                             </div>
                         </div>

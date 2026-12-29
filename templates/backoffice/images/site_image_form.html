@@ -1,0 +1,65 @@
+{% extends "backoffice/base.html" %}
+{% load i18n static %}
+
+{% block title %}{{ slot.title }}{% endblock %}
+{% block page_title %}{{ slot.page }} - {{ slot.title }}{% endblock %}
+
+{% block content %}
+<a href="{% url 'backoffice:site_image_list' %}#{{ slot.key }}" class="btn btn-outline-secondary mb-3"><i class="bi bi-arrow-left me-1"></i>{% translate "Όλες οι φωτογραφίες" %}</a>
+
+<div class="row g-3">
+    <div class="col-12 col-xl-5">
+        <form method="post" enctype="multipart/form-data" class="card">
+            {% csrf_token %}
+            <div class="card-header"><h3 class="card-title text-uppercase">{% translate "Αλλαγή φωτογραφίας" %}</h3></div>
+            <div class="card-body row g-3">
+                <div class="col-12">{% include "backoffice/form_field.html" with field=form.image %}</div>
+                <div class="col-12 small text-body-secondary">
+                    <i class="bi bi-aspect-ratio me-1"></i>{% translate "Ελάχιστες διαστάσεις" %}: <strong>{{ slot.width }} x {{ slot.height }}</strong>
+                </div>
+
+                {# Εμφανίζεται μόνο όταν η φωτογραφία κόβεται, με όσες επιλογές έχουν νόημα (image-preview.js) #}
+                <div class="col-12 d-none" id="focus-options">
+                    <div class="fw-semibold mb-2">{% translate "Ποιο μέρος της φωτογραφίας να φαίνεται;" %}</div>
+                    <div class="btn-group w-100" role="group" aria-label="{{ form.focus.label }}">
+                        {% for radio in form.focus %}
+                        <input type="radio" class="btn-check" name="{{ radio.data.name }}" value="{{ radio.data.value }}" id="{{ radio.id_for_label }}" autocomplete="off"{% if radio.data.selected %} checked{% endif %}>
+                        <label class="btn btn-outline-primary" for="{{ radio.id_for_label }}">{{ radio.choice_label }}</label>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <div class="col-12 d-none" id="preview-small">
+                    <div class="alert alert-danger mb-0">{% translate "Η φωτογραφία είναι μικρότερη από τις ελάχιστες διαστάσεις. Επιλέξτε μεγαλύτερη." %}</div>
+                </div>
+            </div>
+            <div class="card-footer d-grid">
+                <button type="submit" class="btn btn-success btn-lg" id="save-button"><i class="bi bi-check-lg me-1"></i>{% translate "Αποθήκευση" %}</button>
+            </div>
+        </form>
+
+        {% if can_restore %}
+        <form method="post" action="{% url 'backoffice:site_image_restore' slot.key %}" class="d-grid mt-3">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-outline-secondary"><i class="bi bi-arrow-counterclockwise me-1"></i>{% translate "Επαναφορά προηγούμενης φωτογραφίας" %}</button>
+        </form>
+        {% endif %}
+    </div>
+
+    <div class="col-12 col-xl-7">
+        <div class="card">
+            <div class="card-header"><h3 class="card-title text-uppercase">
+                <span id="title-current">{% translate "Τρέχουσα φωτογραφία" %}</span>
+                <span id="title-preview" class="d-none">{% translate "Έτσι θα φαίνεται" %}</span>
+            </h3></div>
+            <div class="card-body text-center">
+                {# Το image-preview.js ζωγραφίζει εδώ τη νέα φωτογραφία, κομμένη όπως θα τη δείχνει το site #}
+                <canvas id="preview-canvas" width="{{ slot.width|stringformat:'d' }}" height="{{ slot.height|stringformat:'d' }}" class="img-fluid rounded d-none"></canvas>
+                <img id="preview-current" src="{{ current_url }}" alt="{{ slot.title }}" class="img-fluid rounded">
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}<script src="{% static 'js/image-preview.js' %}"></script>{% endblock %}
