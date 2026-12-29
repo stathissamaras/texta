@@ -320,6 +320,7 @@ class ContactMessage(models.Model):
     utm_campaign = models.CharField(_("UTM campaign"), max_length=100, blank=True)
 
     consent_at = models.DateTimeField(_("Συγκατάθεση"), null=True, blank=True)
+    is_handled = models.BooleanField(_("Ολοκληρώθηκε"), default=False, db_index=True)
     created_at = models.DateTimeField(_("Ημερομηνία"), auto_now_add=True, db_index=True)
 
     class Meta:

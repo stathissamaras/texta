@@ -1,0 +1,49 @@
+{% extends "backoffice/base.html" %}
+{% load i18n %}
+
+{% block title %}{{ category.name }}{% endblock %}
+{% block page_title %}{{ category.name }}{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap gap-2 mb-3">
+    <a href="{% url 'backoffice:category_list' %}" class="btn btn-outline-secondary"><i class="bi bi-arrow-left me-1"></i>{% translate "Κατηγορίες" %}</a>
+    <a href="{{ category.get_absolute_url }}" target="_blank" rel="noopener" class="btn btn-outline-primary"><i class="bi bi-box-arrow-up-right me-1"></i>{% translate "Προβολή σελίδας" %}</a>
+</div>
+
+<div class="card mb-4">
+    <div class="card-header"><h3 class="card-title text-uppercase">{% translate "Φωτογραφίες" %}</h3></div>
+    <div class="card-body row g-3">
+        {% for photo in photos %}
+        <div class="col-12 col-sm-4">
+            <div class="ratio ratio-16x9 bg-body-tertiary rounded overflow-hidden mb-2">
+                {% if photo.image %}<img src="{{ photo.image.url }}" alt="{{ photo.label }}" class="object-fit-contain" loading="lazy">{% endif %}
+            </div>
+            <div class="d-flex justify-content-between align-items-center">
+                <span class="small">{{ photo.label }}</span>
+                <a href="{% url 'backoffice:category_image' category.pk photo.key %}" class="btn btn-primary btn-sm"><i class="bi bi-image me-1"></i>{% translate "Αλλαγή" %}</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<form method="post" class="card">
+    {% csrf_token %}
+    <div class="card-header"><h3 class="card-title text-uppercase">{% translate "Κείμενα" %}</h3></div>
+    <div class="card-body">
+        {% if form.errors %}<div class="alert alert-danger">{% translate "Ελέγξτε τα πεδία με κόκκινο." %}</div>{% endif %}
+        {% for label, greek, english in form.pairs %}
+        <fieldset class="border rounded p-3 mb-3">
+            <legend class="float-none w-auto fs-6 fw-semibold px-2 mb-0">{{ label }}</legend>
+            <div class="row g-3">
+                <div class="col-12 col-lg-6">{% include "backoffice/form_field.html" with field=greek %}</div>
+                <div class="col-12 col-lg-6">{% include "backoffice/form_field.html" with field=english %}</div>
+            </div>
+        </fieldset>
+        {% endfor %}
+    </div>
+    <div class="card-footer d-grid d-sm-flex justify-content-sm-end">
+        <button type="submit" class="btn btn-success btn-lg"><i class="bi bi-check-lg me-1"></i>{% translate "Αποθήκευση" %}</button>
+    </div>
+</form>
+{% endblock %}

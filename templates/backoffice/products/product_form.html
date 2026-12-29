@@ -1,0 +1,34 @@
+{% extends "backoffice/base.html" %}
+{% load i18n static %}
+
+{% block title %}{% if product.pk %}{{ product.code }}{% else %}{% translate "Νέο προϊόν" %}{% endif %}{% endblock %}
+{% block page_title %}{% if product.pk %}{% translate "Προϊόν" %} {{ product.code }}{% else %}{% translate "Νέο προϊόν" %}{% endif %}{% endblock %}
+
+{% block content %}
+<a href="{{ list_url }}" class="btn btn-outline-secondary mb-3"><i class="bi bi-arrow-left me-1"></i>{% translate "Προϊόντα" %}</a>
+
+<div class="row g-3">
+    <div class="col-12 col-xl-5">
+        <form method="post" enctype="multipart/form-data" class="card">
+            {% csrf_token %}
+            <div class="card-header"><h3 class="card-title text-uppercase">{% translate "Στοιχεία προϊόντος" %}</h3></div>
+            <div class="card-body row g-3">
+                {% for error in form.non_field_errors %}<div class="col-12"><div class="alert alert-danger mb-0">{{ error }}</div></div>{% endfor %}
+                <div class="col-12 col-sm-6">{% include "backoffice/form_field.html" with field=form.code %}</div>
+                <div class="col-12 col-sm-6">{% include "backoffice/form_field.html" with field=form.category %}</div>
+                {% include "backoffice/images/upload_fields.html" %}
+                <div class="col-12">{% include "backoffice/form_field.html" with field=form.is_active %}</div>
+            </div>
+            <div class="card-footer d-flex gap-2">
+                {% if product.pk %}
+                <a href="{% url 'backoffice:product_delete' product.pk %}" class="btn btn-outline-danger btn-lg"><i class="bi bi-trash me-1"></i>{% translate "Διαγραφή" %}</a>
+                {% endif %}
+                <button type="submit" class="btn btn-success btn-lg flex-fill" id="save-button"><i class="bi bi-check-lg me-1"></i>{% translate "Αποθήκευση" %}</button>
+            </div>
+        </form>
+    </div>
+    <div class="col-12 col-xl-7">{% include "backoffice/images/preview.html" with title=product.code %}</div>
+</div>
+{% endblock %}
+
+{% block extra_js %}<script src="{% static 'js/image-preview.js' %}"></script>{% endblock %}

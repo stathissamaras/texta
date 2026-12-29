@@ -1,0 +1,45 @@
+{% extends "backoffice/base.html" %}
+{% load i18n %}
+
+{% block title %}{{ contact.name }}{% endblock %}
+{% block page_title %}{% translate "Μήνυμα" %}{% endblock %}
+
+{% block content %}
+<a href="{% url 'backoffice:message_list' %}" class="btn btn-outline-secondary mb-3"><i class="bi bi-arrow-left me-1"></i>{% translate "Μηνύματα" %}</a>
+
+<div class="row g-3">
+    <div class="col-12 col-xl-8">
+        <div class="card">
+            <div class="card-header d-flex align-items-center gap-2">
+                <h3 class="card-title text-uppercase">{% firstof contact.subject contact.name %}</h3>
+                <span class="ms-auto">{% include "backoffice/visitors/message_badge.html" %}</span>
+            </div>
+            <div class="card-body fs-5">{{ contact.message|linebreaks }}</div>
+            <div class="card-footer d-flex flex-wrap gap-2">
+                <a href="mailto:{{ contact.email }}?subject={{ contact.subject|urlencode }}" class="btn btn-primary"><i class="bi bi-reply me-1"></i>{% translate "Απάντηση με email" %}</a>
+                {% if contact.phone %}<a href="tel:{{ contact.phone }}" class="btn btn-outline-primary"><i class="bi bi-telephone me-1"></i>{% translate "Κλήση" %}</a>{% endif %}
+                <form method="post" action="{% url 'backoffice:message_handled' contact.pk %}" data-no-loading>
+                    {% csrf_token %}
+                    <button type="submit" class="btn {% if contact.is_handled %}btn-outline-secondary{% else %}btn-success{% endif %}">
+                        {% if contact.is_handled %}<i class="bi bi-arrow-counterclockwise me-1"></i>{% translate "Επιστροφή στα νέα" %}{% else %}<i class="bi bi-check-lg me-1"></i>{% translate "Ολοκληρώθηκε" %}{% endif %}
+                    </button>
+                </form>
+                <a href="{% url 'backoffice:message_delete' contact.pk %}" class="btn btn-outline-danger ms-auto"><i class="bi bi-trash me-1"></i>{% translate "Διαγραφή" %}</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 col-xl-4">
+        <div class="card">
+            <div class="card-header"><h3 class="card-title text-uppercase">{% translate "Στοιχεία" %}</h3></div>
+            <ul class="list-group list-group-flush">
+                <li class="list-group-item"><div class="small text-body-secondary">{% translate "Επωνυμία" %}</div>{{ contact.name }}</li>
+                <li class="list-group-item"><div class="small text-body-secondary">Email</div>{{ contact.email }}</li>
+                {% if contact.phone %}<li class="list-group-item"><div class="small text-body-secondary">{% translate "Τηλέφωνο" %}</div>{{ contact.phone }}</li>{% endif %}
+                {% if contact.country %}<li class="list-group-item"><div class="small text-body-secondary">{% translate "Χώρα" %}</div>{{ contact.country }}{% if contact.city %}, {{ contact.city }}{% endif %}</li>{% endif %}
+                <li class="list-group-item"><div class="small text-body-secondary">{% translate "Γλώσσα ιστοσελίδας" %}</div><span class="text-uppercase">{{ contact.language }}</span></li>
+                <li class="list-group-item"><div class="small text-body-secondary">{% translate "Ημερομηνία" %}</div>{{ contact.created_at|date:"d/m/Y H:i" }}</li>
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -95,13 +95,13 @@
                     <li class="nav-item"><a href="{% url 'backoffice:swatch_list' %}" class="nav-link{% if menu == 'swatches' %} active{% endif %}"><i class="nav-icon bi bi-palette"></i><p>{% translate "Δειγματολόγιο" %}</p></a></li>
 
                     <li class="nav-header text-uppercase">{% translate "Προϊόντα" %}</li>
-                    <li class="nav-item"><a class="nav-link disabled opacity-50" aria-disabled="true"><i class="nav-icon bi bi-tags"></i><p>{% translate "Κατηγορίες" %}</p></a></li>
-                    <li class="nav-item"><a class="nav-link disabled opacity-50" aria-disabled="true"><i class="nav-icon bi bi-box-seam"></i><p>{% translate "Προϊόντα" %}</p></a></li>
+                    <li class="nav-item"><a href="{% url 'backoffice:category_list' %}" class="nav-link{% if menu == 'categories' %} active{% endif %}"><i class="nav-icon bi bi-tags"></i><p>{% translate "Κατηγορίες" %}</p></a></li>
+                    <li class="nav-item"><a href="{% url 'backoffice:product_list' %}" class="nav-link{% if menu == 'products' %} active{% endif %}"><i class="nav-icon bi bi-box-seam"></i><p>{% translate "Προϊόντα" %}</p></a></li>
 
                     <li class="nav-header text-uppercase">{% translate "Επισκέπτες" %}</li>
-                    <li class="nav-item"><a class="nav-link disabled opacity-50" aria-disabled="true"><i class="nav-icon bi bi-inbox"></i><p>{% translate "Μηνύματα" %}</p></a></li>
-                    <li class="nav-item"><a class="nav-link disabled opacity-50" aria-disabled="true"><i class="nav-icon bi bi-envelope-paper"></i><p>Newsletter</p></a></li>
-                    <li class="nav-item"><a class="nav-link disabled opacity-50" aria-disabled="true"><i class="nav-icon bi bi-bar-chart"></i><p>{% translate "Στατιστικά" %}</p></a></li>
+                    <li class="nav-item"><a href="{% url 'backoffice:message_list' %}" class="nav-link{% if menu == 'messages' %} active{% endif %}"><i class="nav-icon bi bi-inbox"></i><p>{% translate "Μηνύματα" %}</p></a></li>
+                    <li class="nav-item"><a href="{% url 'backoffice:subscriber_list' %}" class="nav-link{% if menu == 'newsletter' %} active{% endif %}"><i class="nav-icon bi bi-envelope-paper"></i><p>Newsletter</p></a></li>
+                    <li class="nav-item"><a href="{% url 'backoffice:stats' %}" class="nav-link{% if menu == 'stats' %} active{% endif %}"><i class="nav-icon bi bi-bar-chart"></i><p>{% translate "Στατιστικά" %}</p></a></li>
 
                     {% if user.is_superuser %}
                     <li class="nav-header text-uppercase">{% translate "Σύστημα" %}</li>

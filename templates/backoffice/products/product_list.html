@@ -1,0 +1,47 @@
+{% extends "backoffice/base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Προϊόντα" %}{% endblock %}
+{% block page_title %}{% translate "Προϊόντα" %}{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between gap-3 mb-3">
+    <ul class="nav nav-pills">
+        {% for item in categories %}
+        <li class="nav-item">
+            <a href="?category={{ item.pk }}" class="nav-link{% if item == category %} active{% endif %}">{{ item.name }} <span class="badge text-bg-light">{{ item.total }}</span></a>
+        </li>
+        {% endfor %}
+    </ul>
+    {% if category %}<a href="{% url 'backoffice:product_create' category.pk %}" class="btn btn-success"><i class="bi bi-plus-lg me-1"></i>{% translate "Νέο προϊόν" %}</a>{% endif %}
+</div>
+
+<div class="row g-3">
+    {% for product in products %}
+    <div class="col-6 col-md-4 col-xl-3 col-xxl-2" id="product-{{ product.pk }}">
+        <div class="card h-100 mb-0">
+            <a href="{% url 'backoffice:product_update' product.pk %}" class="ratio ratio-1x1 bg-body-tertiary">
+                {% if product.image_main %}<img src="{{ product.image_main.url }}" alt="{{ product.code }}" class="object-fit-cover{% if not product.is_active %} opacity-25{% endif %}" loading="lazy">{% endif %}
+            </a>
+            <div class="card-body p-2 text-center">
+                <div class="fw-semibold">{{ product.code }}</div>
+                {% if not product.is_active %}<span class="badge bg-secondary-subtle text-secondary-emphasis"><i class="bi bi-eye-slash me-1"></i>{% translate "Κρυφό" %}</span>{% endif %}
+            </div>
+            <div class="card-footer d-flex gap-1 p-2">
+                <form method="post" action="{% url 'backoffice:product_move' product.pk 'previous' %}" data-no-loading>
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-outline-secondary btn-sm" title="{% translate 'Μετακίνηση αριστερά' %}"{% if forloop.first %} disabled{% endif %}><i class="bi bi-arrow-left"></i></button>
+                </form>
+                <a href="{% url 'backoffice:product_update' product.pk %}" class="btn btn-primary btn-sm flex-fill">{% translate "Αλλαγή" %}</a>
+                <form method="post" action="{% url 'backoffice:product_move' product.pk 'next' %}" data-no-loading>
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-outline-secondary btn-sm" title="{% translate 'Μετακίνηση δεξιά' %}"{% if forloop.last %} disabled{% endif %}><i class="bi bi-arrow-right"></i></button>
+                </form>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12"><div class="alert alert-info text-center">{% translate "Δεν υπάρχουν προϊόντα σε αυτή την κατηγορία." %}</div></div>
+    {% endfor %}
+</div>
+{% endblock %}

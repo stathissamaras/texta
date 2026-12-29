@@ -6,50 +6,21 @@
 
 {% block content %}
 <div class="row g-3 mb-4">
+    {% for card in cards %}
     <div class="col-12 col-sm-6 col-xl-3">
         <div class="card h-100">
             <div class="card-body d-flex align-items-center gap-3">
-                <span class="d-inline-flex p-3 rounded-3 bg-primary-subtle text-primary-emphasis fs-4"><i class="bi bi-inbox"></i></span>
+                <span class="d-inline-flex p-3 rounded-3 bg-{{ card.color }}-subtle text-{{ card.color }}-emphasis fs-4"><i class="bi {{ card.icon }}"></i></span>
                 <div>
-                    <div class="small text-body-secondary">{% translate "Μηνύματα, 30 ημέρες" %}</div>
-                    <div class="fs-3 fw-semibold">{{ stats.messages }}</div>
+                    <div class="small text-body-secondary">{{ card.label }}</div>
+                    <div class="fs-3 fw-semibold">{{ card.value }}</div>
                 </div>
+                {# stretched-link: όλη η κάρτα γίνεται σύνδεσμος #}
+                <a href="{{ card.url }}" class="stretched-link ms-auto text-body-secondary" aria-label="{{ card.label }}"><i class="bi bi-chevron-right"></i></a>
             </div>
         </div>
     </div>
-    <div class="col-12 col-sm-6 col-xl-3">
-        <div class="card h-100">
-            <div class="card-body d-flex align-items-center gap-3">
-                <span class="d-inline-flex p-3 rounded-3 bg-info-subtle text-info-emphasis fs-4"><i class="bi bi-eye"></i></span>
-                <div>
-                    <div class="small text-body-secondary">{% translate "Προβολές ειδών, 30 ημέρες" %}</div>
-                    <div class="fs-3 fw-semibold">{{ stats.views }}</div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="col-12 col-sm-6 col-xl-3">
-        <div class="card h-100">
-            <div class="card-body d-flex align-items-center gap-3">
-                <span class="d-inline-flex p-3 rounded-3 bg-success-subtle text-success-emphasis fs-4"><i class="bi bi-envelope-check"></i></span>
-                <div>
-                    <div class="small text-body-secondary">{% translate "Συνδρομητές newsletter" %}</div>
-                    <div class="fs-3 fw-semibold">{{ stats.subscribers }}</div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="col-12 col-sm-6 col-xl-3">
-        <div class="card h-100">
-            <div class="card-body d-flex align-items-center gap-3">
-                <span class="d-inline-flex p-3 rounded-3 bg-warning-subtle text-warning-emphasis fs-4"><i class="bi bi-box-seam"></i></span>
-                <div>
-                    <div class="small text-body-secondary">{% translate "Ενεργά προϊόντα" %}</div>
-                    <div class="fs-3 fw-semibold">{{ stats.products }}</div>
-                </div>
-            </div>
-        </div>
-    </div>
+    {% endfor %}
 </div>
 
 <div class="row g-3">
@@ -58,14 +29,14 @@
             <div class="card-header"><h3 class="card-title text-uppercase">{% translate "Τελευταία μηνύματα" %}</h3></div>
             <div class="list-group list-group-flush">
                 {% for contact in latest_messages %}
-                <div class="list-group-item py-3">
+                <a href="{% url 'backoffice:message_detail' contact.pk %}" class="list-group-item list-group-item-action py-3">
                     <div class="d-flex justify-content-between gap-3">
-                        <span class="fw-semibold">{{ contact.name }}</span>
+                        <span class="fw-semibold">{{ contact.name }}{% if not contact.is_handled %} <span class="badge text-bg-primary">{% translate "Νέο" %}</span>{% endif %}</span>
                         <span class="small text-body-secondary text-nowrap">{{ contact.created_at|date:"d/m/Y H:i" }}</span>
                     </div>
                     <div class="small text-body-secondary">{{ contact.email }}{% if contact.phone %} · {{ contact.phone }}{% endif %}</div>
                     <div class="mt-1">{{ contact.message|truncatechars:140 }}</div>
-                </div>
+                </a>
                 {% empty %}
                 <div class="alert alert-info text-center m-3">{% translate "Δεν υπάρχουν μηνύματα." %}</div>
                 {% endfor %}

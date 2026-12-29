@@ -11,7 +11,7 @@
             {% csrf_token %}
             <div class="card-body">
                 <p class="fs-5 mb-2">{% translate "Θα διαγραφεί οριστικά:" %} <strong>{{ object }}</strong></p>
-                <p class="text-body-secondary mb-0">{% translate "Η διαγραφή δεν αναιρείται. Για προσωρινή απόκρυψη, απενεργοποιήστε το από την οθόνη αλλαγής." %}</p>
+                <p class="text-body-secondary mb-0">{% if cannot_hide %}{% translate "Η διαγραφή δεν αναιρείται." %}{% else %}{% translate "Η διαγραφή δεν αναιρείται. Για προσωρινή απόκρυψη, απενεργοποιήστε το από την οθόνη αλλαγής." %}{% endif %}</p>
             </div>
             <div class="card-footer d-flex gap-2 justify-content-end">
                 <a href="{{ cancel_url }}" class="btn btn-secondary">{% translate "Άκυρο" %}</a>
