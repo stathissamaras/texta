@@ -9431,7 +9431,7 @@ box-shadow: none;
 /* Widget επικοινωνίας - η φωτό του corpox γίνεται η επιφάνεια της κάρτας */
 .contact-with-us-service { text-align: center; }
 .contact-with-us-service::after {
-    background-image: url(../images/story/009.webp);
+    background-image: var(--contact-photo, url(../images/story/009.webp));
     background-size: cover;
 }
 .contact-with-us-service .contact-icon {

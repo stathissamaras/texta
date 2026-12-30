@@ -1,6 +1,7 @@
 from io import BytesIO
 
 from django.conf import settings
+from django.contrib.staticfiles import finders
 from django.test import SimpleTestCase
 from PIL import Image
 
@@ -88,5 +89,9 @@ class ColouredTextTests(SimpleTestCase):
 
 
 class SlotTests(SimpleTestCase):
+    def test_original_photos_exist(self):
+        for slot in SLOTS.values():
+            with self.subTest(slot=slot.key):
+                self.assertIsNotNone(finders.find(slot.static))
     def test_keys_are_unique(self):
         self.assertEqual(len(SLOTS), len(_SLOTS))

@@ -122,6 +122,19 @@ def image_url(context, key):
     return site_image.image.url if site_image else static(slot.static)
 
 
+# Σκίαση πάνω από φωτογραφία πελάτη, για να διαβάζονται τα λευκά γράμματα
+SHADES = {
+    "dark": "linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)), ",
+    "left": "linear-gradient(90deg, var(--color-primary) 40%, transparent 80%), ",
+}
+
+
+@register.simple_tag(takes_context=True)
+def image_shade(context, key, shade):
+    """Μόνο για φωτογραφία πελάτη - οι αρχικές έχουν ήδη τη σκίαση μέσα τους."""
+    return mark_safe(SHADES[shade]) if key in _site_images(context) else ""
+
+
 @register.simple_tag(takes_context=True)
 def image_attrs(context, key, sizes="(min-width: 992px) 60vw, 100vw"):
     """Τα src/srcset ενός <img>. Ο browser διαλέγει μεγάλη ή μικρή έκδοση."""

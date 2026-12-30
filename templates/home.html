@@ -225,10 +225,10 @@
                                 </div>
                                 <div class="tmp-profile-box">
                                     <div class="profile-share justify-content-start">
-                                        <a href="{% url 'textapp:category' 'pique-headliner' %}" class="avatar" data-tooltip="{% trans 'Πικέ Ουρανού' %}" tabindex="0"><img src="{% static 'images/testimonial/tooltip-001.png' %}" alt="{% trans 'Πικέ Ουρανού' %}"></a>
-                                        <a href="{% url 'textapp:category' 'velvet-headliner' %}" class="avatar" data-tooltip="{% trans 'Βελουτέ Ουρανού' %}" tabindex="0"><img src="{% static 'images/testimonial/tooltip-002.png' %}" alt="{% trans 'Βελουτέ Ουρανού' %}"></a>
-                                        <a href="{% url 'textapp:category' 'suede-headliner' %}" class="avatar" data-tooltip="{% trans 'Suede Ουρανού' %}" tabindex="0"><img src="{% static 'images/testimonial/tooltip-003.png' %}" alt="{% trans 'Suede Ουρανού' %}"></a>
-                                        <a href="{% url 'textapp:category' 'cotton-towel' %}" class="avatar" data-tooltip="{% trans 'Πετσέτα Cotton' %}" tabindex="0"><img src="{% static 'images/testimonial/tooltip-004.png' %}" alt="{% trans 'Πετσέτα Cotton' %}"></a>
+                                        <a href="{% url 'textapp:category' 'pique-headliner' %}" class="avatar" data-tooltip="{% trans 'Πικέ Ουρανού' %}" tabindex="0"><img {% image_attrs "color-pique" %} alt="{% trans 'Πικέ Ουρανού' %}"></a>
+                                        <a href="{% url 'textapp:category' 'velvet-headliner' %}" class="avatar" data-tooltip="{% trans 'Βελουτέ Ουρανού' %}" tabindex="0"><img {% image_attrs "color-velvet" %} alt="{% trans 'Βελουτέ Ουρανού' %}"></a>
+                                        <a href="{% url 'textapp:category' 'suede-headliner' %}" class="avatar" data-tooltip="{% trans 'Suede Ουρανού' %}" tabindex="0"><img {% image_attrs "color-suede" %} alt="{% trans 'Suede Ουρανού' %}"></a>
+                                        <a href="{% url 'textapp:category' 'cotton-towel' %}" class="avatar" data-tooltip="{% trans 'Πετσέτα Cotton' %}" tabindex="0"><img {% image_attrs "color-towel" %} alt="{% trans 'Πετσέτα Cotton' %}"></a>
                                         <div class="more-author-text">
                                             <p class="subtitle">
                                                 <a class="btn-read-more" href="{% url 'textapp:home' %}#contact"><span>{% trans "Πλήρες χρωματολόγιο" %}</span></a>
@@ -250,10 +250,10 @@
                             </div>
                             <div class="absolute-rating-area images-left-right-float image">
                                 <div class="profile-share justify-content-start">
-                                    <a href="{% url 'textapp:category' 'pique-headliner' %}" class="avatar" data-tooltip="{% trans 'Πικέ Ουρανού' %}" tabindex="0"><img src="{% static 'images/testimonial/tooltip-001.png' %}" alt="{% trans 'Πικέ Ουρανού' %}"></a>
-                                    <a href="{% url 'textapp:category' 'velvet-headliner' %}" class="avatar" data-tooltip="{% trans 'Βελουτέ Ουρανού' %}" tabindex="0"><img src="{% static 'images/testimonial/tooltip-002.png' %}" alt="{% trans 'Βελουτέ Ουρανού' %}"></a>
-                                    <a href="{% url 'textapp:category' 'suede-headliner' %}" class="avatar" data-tooltip="{% trans 'Suede Ουρανού' %}" tabindex="0"><img src="{% static 'images/testimonial/tooltip-003.png' %}" alt="{% trans 'Suede Ουρανού' %}"></a>
-                                    <a href="{% url 'textapp:category' 'cotton-towel' %}" class="avatar" data-tooltip="{% trans 'Πετσέτα Cotton' %}" tabindex="0"><img src="{% static 'images/testimonial/tooltip-004.png' %}" alt="{% trans 'Πετσέτα Cotton' %}"></a>
+                                    <a href="{% url 'textapp:category' 'pique-headliner' %}" class="avatar" data-tooltip="{% trans 'Πικέ Ουρανού' %}" tabindex="0"><img {% image_attrs "color-pique" %} alt="{% trans 'Πικέ Ουρανού' %}"></a>
+                                    <a href="{% url 'textapp:category' 'velvet-headliner' %}" class="avatar" data-tooltip="{% trans 'Βελουτέ Ουρανού' %}" tabindex="0"><img {% image_attrs "color-velvet" %} alt="{% trans 'Βελουτέ Ουρανού' %}"></a>
+                                    <a href="{% url 'textapp:category' 'suede-headliner' %}" class="avatar" data-tooltip="{% trans 'Suede Ουρανού' %}" tabindex="0"><img {% image_attrs "color-suede" %} alt="{% trans 'Suede Ουρανού' %}"></a>
+                                    <a href="{% url 'textapp:category' 'cotton-towel' %}" class="avatar" data-tooltip="{% trans 'Πετσέτα Cotton' %}" tabindex="0"><img {% image_attrs "color-towel" %} alt="{% trans 'Πετσέτα Cotton' %}"></a>
                                 </div>
                                 <p><span class="odometer" data-count="10">00</span>+ {% trans "Αποχρώσεις" %}</p>
                             </div>

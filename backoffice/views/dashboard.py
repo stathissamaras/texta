@@ -31,12 +31,12 @@ class DashboardView(BackofficeAccessMixin, TemplateView):
                 "url": reverse("backoffice:message_list") + "?status=new",
             },
             {
-                "label": _("Προβολές ειδών, 30 ημέρες"), "icon": "bi-eye", "color": "info",
+                "label": _("Προβολές ειδών"), "icon": "bi-eye", "color": "info",
                 "value": views.count(),
                 "url": reverse("backoffice:stats"),
             },
             {
-                "label": _("Συνδρομητές newsletter"), "icon": "bi-envelope-check",
+                "label": _("Newsletter"), "icon": "bi-envelope-check",
                 "color": "success",
                 "value": Subscriber.objects.filter(
                     confirmed_at__isnull=False, unsubscribed_at__isnull=True
