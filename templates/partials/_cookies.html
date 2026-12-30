@@ -10,14 +10,14 @@
             <div class="col-lg-8">
                 <p class="mb-0 text-white">
                     {% blocktrans trimmed %}
-                    Χρησιμοποιούμε cookies για τη λειτουργία της ιστοσελίδας.
+                        Χρησιμοποιούμε cookies για στατιστικά.
                     {% endblocktrans %}
                     <a class="text-white text-decoration-underline" href="{% url 'textapp:legal' %}#privacy">{% trans "Περισσότερα" %}</a>
                 </p>
             </div>
 
             <div class="col-lg-4 d-flex gap-2 justify-content-lg-end">
-                <button type="button" id="cookie-decline" class="btn btn-outline-light btn-sm px-3">
+                <button type="button" id="cookie-decline" class="tmp-btn btn-small btn-border border-white text-white">
                     {% trans "Απόρριψη" %}
                 </button>
                 <button type="button" id="cookie-accept" class="tmp-btn btn-small">

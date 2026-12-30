@@ -1553,8 +1553,8 @@ msgid "Ειδοποίηση cookies"
 msgstr "Cookie notice"
 
 #: .\templates\partials\_cookies.html:12
-msgid "Χρησιμοποιούμε cookies για τη λειτουργία της ιστοσελίδας."
-msgstr "We use cookies for the proper operation of the website."
+msgid "Χρησιμοποιούμε cookies για στατιστικά."
+msgstr "We use cookies for statistics."
 
 #: .\templates\partials\_cookies.html:15
 msgid "Περισσότερα"

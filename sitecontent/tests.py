@@ -2,6 +2,7 @@ from io import BytesIO
 
 from django.conf import settings
 from django.contrib.staticfiles import finders
+from django.template.loader import get_template
 from django.test import SimpleTestCase
 from PIL import Image
 
@@ -86,6 +87,15 @@ class ColouredTextTests(SimpleTestCase):
         title = SECTIONS["home-slide-1"].texts[1]
         html = site_text_html("Νέα *υλικά*\n<b>2027</b>", title.msgid)
         self.assertEqual(html, "Νέα <span>υλικά</span> <br>&lt;b&gt;2027&lt;/b&gt;")
+
+
+class TemplateTests(SimpleTestCase):
+    def test_all_templates_compile(self):
+        root = settings.BASE_DIR / "templates"
+        for path in root.rglob("*.html"):
+            name = path.relative_to(root).as_posix()
+            with self.subTest(template=name):
+                get_template(name)
 
 
 class SlotTests(SimpleTestCase):
